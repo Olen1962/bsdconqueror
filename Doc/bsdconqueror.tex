@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-% Compilação recomendada: pdflatex bsdconqueror.tex
+% Compilação recomendada: pdflatex bsdconqueror.tex (duas passagens para o índice)
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[portuguese]{babel}
@@ -27,7 +27,7 @@
   colorlinks=true,
   linkcolor=bsdblue,
   urlcolor=bsdblue,
-  pdftitle={BSDConqueror — Pesquisador e editor de memória de processos},
+  pdftitle={BSDConqueror — Manual e documentação técnica},
   pdfsubject={Documentação do BSDConqueror para FreeBSD},
   pdfauthor={Projeto BSDConqueror}
 }
@@ -35,7 +35,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\small\textsf{BSDConqueror}}
-\rhead{\small\textsf{Documentação do projeto}}
+\rhead{\small\textsf{Manual e documentação do projeto (v0.30.0)}}
 \cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -67,6 +67,7 @@
 
 \begin{document}
 
+\hypersetup{pageanchor=false}
 \begin{titlepage}
   \centering
   \vspace*{2.2cm}
@@ -74,7 +75,7 @@
   \vspace{0.6cm}
   {\LARGE Pesquisador e editor de memória de processos\par}
   \vspace{0.25cm}
-  {\large Documentação do projeto para FreeBSD\par}
+  {\large Manual do utilizador e documentação técnica para FreeBSD\par}
   \vspace{1.4cm}
   \rule{0.78\textwidth}{0.8pt}\par
   \vspace{0.8cm}
@@ -84,24 +85,25 @@
   \vfill
   \begin{minipage}{0.82\textwidth}
     \small
-    \textbf{Em poucas palavras.} O BSDConqueror permite localizar valores guardados na memória de processos e alterá-los ou mantê-los fixos. Foi escrito de raiz para FreeBSD e utiliza \cmd{ps}, \cmd{procstat} e \cmd{ptrace(2)}, sem depender do scanmem nem de outros programas externos.
+    \textbf{Em poucas palavras.} O BSDConqueror permite localizar valores guardados na memória de processos e alterá-los ou mantê-los fixos. Foi escrito de raiz para FreeBSD e utiliza exclusivamente chamadas e utilitários base do sistema (\cmd{ps}, \cmd{procstat} e \cmd{ptrace(2)}), sem depender do \cmd{scanmem} nem de outros programas externos.
   \end{minipage}
   \vfill
-  {\small Versão documentada: 0.20.0\par}
+  {\small Versão documentada: 0.30.0\par}
   {\small \today\par}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 
 \tableofcontents
 \clearpage
 
 \section{Visão geral}
 
-O \textbf{BSDConqueror} é um pesquisador e editor de memória de processos para \textbf{FreeBSD}, com interface gráfica desenvolvida em Rust usando \textbf{egui/eframe}. Funciona apenas com ferramentas e mecanismos nativos do sistema: \cmd{ps}, \cmd{procstat} e \cmd{ptrace(2)}. Não necessita do \cmd{scanmem} nem de qualquer programa externo.
+O \textbf{BSDConqueror} é um pesquisador e editor de memória de processos nativo para \textbf{FreeBSD}, com interface gráfica desenvolvida em Rust usando \textbf{egui/eframe}. Funciona apenas com ferramentas e mecanismos nativos do sistema base: \cmd{ps}, \cmd{procstat} e \cmd{ptrace(2)} (\cmd{PT_ATTACH} / \cmd{PT_IO}). Não necessita do \cmd{scanmem} nem de qualquer programa externo.
 
-O projeto é inspirado no GameConqueror/scanmem, mas foi escrito de raiz para FreeBSD. As versões anteriores à 0.20 utilizavam o scanmem; a última versão dessa linha está preservada na etiqueta Git \cmd{scanmem-final}.
+O projeto é inspirado no GameConqueror/scanmem, mas foi escrito de raiz para FreeBSD. As versões anteriores à 0.20 utilizavam o \cmd{scanmem}; a última versão dessa linha está preservada na etiqueta Git \cmd{scanmem-final}.
 
 \begin{quote}\small\color{muted}
-  \textit{O objetivo é disponibilizar no FreeBSD uma ferramenta gráfica de pesquisa e edição de memória, recorrendo diretamente às capacidades do próprio sistema operativo.}
+  \textit{O objetivo é disponibilizar no FreeBSD uma ferramenta gráfica nativa de pesquisa e edição de memória, rápida e autossuficiente, recorrendo diretamente às capacidades do próprio sistema operativo.}
 \end{quote}
 
 \section{Finalidade e fluxo de utilização}
@@ -110,38 +112,43 @@ A aplicação permite descobrir onde um programa guarda determinado valor -- por
 
 O fluxo normal de utilização é o seguinte:
 \begin{enumerate}
-  \item Escolher o processo que se pretende analisar.
-  \item Pesquisar o valor conhecido.
-  \item Alterar esse valor no programa de destino e executar \key{Next Search}, para reduzir o conjunto de resultados.
-  \item Transferir os endereços encontrados para a lista inferior, onde podem ser editados ou fixados.
+  \item Escolher o processo alvo na lista de processos.
+  \item Introduzir um valor conhecido (ou selecionar \key{Unknown value} para criar um instantâneo) e iniciar a primeira pesquisa (\key{First Search}).
+  \item Alterar o valor no programa de destino e executar \key{Next Search} para filtrar os candidatos.
+  \item Transferir os endereços finais para a lista inferior (duplo clique ou \key{Add Selected}), onde podem ser editados ou fixados.
 \end{enumerate}
 
 \textbf{Utilização responsável:} utilizar apenas em programas próprios, como jogos de um jogador. Não utilizar em jogos online nem em programas pertencentes a terceiros.
 
 \section{Funcionalidades}
 
-\subsection{Processos e pesquisa}
+\subsection{Processos, tipos de dados e pesquisa}
 \begin{itemize}
-  \item Lista de processos com filtro e ordenação por coluna: PID, utilizador e nome.
-  \item Pesquisa de inteiros com larguras de 1, 2, 4 e 8 bytes. A opção predefinida é \key{2 e 4 Bytes}; existe também o modo \key{Auto}.
-  \item Pesquisa em todos os endereços, byte a byte, permitindo encontrar valores desalinhados -- uma situação comum em jogos DOS executados dentro de emuladores, como DOSBox e semelhantes.
-  \item Lista \key{Found} limitada aos primeiros 20 endereços distintos. Quando o mesmo endereço é encontrado com várias larguras, é apresentada apenas a largura mais estreita.
+  \item Lista de processos com filtro (nome, PID ou utilizador) e ordenação por coluna.
+  \item Pesquisa de \textbf{inteiros de 1, 2, 4 e 8 bytes}, \textbf{float} (4 bytes, \cmd{f32}) e \textbf{double} (8 bytes, \cmd{f64}) no padrão IEEE 754. A opção predefinida é \key{2 and 4 Bytes}; existe também o modo \key{Auto} (que inclui inteiros, \cmd{float} e \cmd{double}).
+  \item O texto introduzido aceita inteiros (decimal, \cmd{0x}, \cmd{0b}, \cmd{0o}) e decimais com ponto ou vírgula (\cmd{1.5}, \cmd{1,5}, \cmd{1e3}). Um número decimal ignora os tipos inteiros no modo \key{Auto}; valores como \cmd{100.0} contam como inteiro.
+  \item Comparações de \cmd{float} e \cmd{double} utilizam tolerância épsilon (\cmd{f32::EPSILON} / \cmd{f64::EPSILON}) para mitigar erros de arredondamento em emuladores e jogos (por exemplo, DOSBox).
+  \item \textbf{Modo exato byte a byte:} percorre todas as regiões com permissão de leitura/escrita com passo de 1 byte, permitindo encontrar valores desalinhados típicos de jogos DOS em emuladores. Nas pesquisas seguintes, os candidatos são ordenados e agrupados em janelas contíguas por páginas de 4 KB para leituras em lote otimizadas.
+  \item \textbf{Modo de valor desconhecido (\key{Unknown value}):} a primeira pesquisa guarda um instantâneo da memória alinhado ao tamanho de \textbf{um único tipo} selecionado; as seguintes filtram por \key{Increased}, \key{Decreased}, \key{Changed}, \key{Unchanged} ou \key{Equal to}.
+  \item Lista \key{Found} limitada aos primeiros 20 endereços distintos. Quando o mesmo endereço coincide com várias larguras, é apresentada apenas a mais estreita.
+  \item \textbf{Desfazer (\key{Undo}):} repõe até 5 listas anteriores de candidatos.
 \end{itemize}
 
-\subsection{Valores encontrados e lista de edição}
+\subsection{Lista inferior, edição e bloqueios}
 \begin{itemize}
-  \item Os valores são atualizados em tempo real: a cada 1 segundo, ou a cada 0,3 segundos quando existem locks ativos.
-  \item A lista inferior reúne os endereços de interesse.
-  \item O valor pode ser editado com duplo clique ou através de \key{F2}; a descrição pode ser editada com duplo clique.
-  \item Quando estão selecionadas várias linhas, a alteração do valor e a ativação do lock aplicam-se a todas elas.
-  \item O cadeado (\key{Lock}) escreve continuamente o valor definido, mantendo-o fixo.
-  \item É possível remover as linhas selecionadas com \key{Delete}, selecionar tudo com \key{Ctrl+A} ou limpar a lista.
+  \item Atualização de valores em tempo real a cada 1 segundo (ou a cada 0,3 segundos quando existem bloqueios ativos).
+  \item Edição de valor com duplo clique ou tecla \key{F2}; edição de descrição com duplo clique.
+  \item Com várias linhas selecionadas, alterações de valor e ativação/desativação de bloqueios aplicam-se a todas as linhas selecionadas.
+  \item O cadeado (\key{Lock}) escreve continuamente o valor definido para o manter fixo.
+  \item Remoção com \key{Delete}, seleção total com \key{Ctrl+A}, limpeza da lista e menus contextuais.
 \end{itemize}
 
-\subsection{Interface e preferências}
+\subsection{Interface, idiomas e preferências}
 \begin{itemize}
-  \item Zoom da interface através de \key{Ctrl} + roda do rato, ou dos atalhos \key{Ctrl +}, \key{Ctrl -} e \key{Ctrl 0}.
-  \item Preferências persistentes entre execuções: zoom, dimensões da janela, largura das colunas e dos painéis, e tamanho de valor selecionado.
+  \item Menus completos (\key{File}, \key{List}, \key{View}, \key{Language}, \key{Help}) e temas (\key{Light}, \key{Dark}, \key{System}).
+  \item Interface traduzida para \textbf{13 idiomas} com ficheiros \cmd{.po} embebidos diretamente no binário: inglês (\cmd{en}), espanhol (\cmd{es}), alemão (\cmd{de}), francês (\cmd{fr}), italiano (\cmd{it}), polaco (\cmd{pl}), português (\cmd{pt}), ucraniano (\cmd{uk}), russo (\cmd{ru}), português do Brasil (\cmd{pt-BR}), catalão (\cmd{ca}), neerlandês (\cmd{nl}) e sueco (\cmd{sv}).
+  \item Zoom da interface com \key{Ctrl} + roda do rato ou com \key{Ctrl +}, \key{Ctrl -} e \key{Ctrl 0}.
+  \item Preferências persistentes entre sessões: zoom, dimensões da janela, larguras de colunas/painéis, tipo de pesquisa, último modo de comparação, idioma e tema.
 \end{itemize}
 
 \section{Requisitos}
@@ -149,12 +156,13 @@ O fluxo normal de utilização é o seguinte:
   \item FreeBSD (testado em versões 14.x).
   \item \cmd{ps} e \cmd{procstat}, incluídos no sistema base do FreeBSD.
   \item Ambiente gráfico X11 ou Wayland.
-  \item Rust recente; recomenda-se a versão 1.85 ou superior, com \cmd{cargo}.
+  \item Rust recente (recomenda-se 1.85 ou superior) e \cmd{cargo}.
 \end{itemize}
 
-\section{Compilação e execução}
+\section{Compilação, testes e instalação}
 
-Obter o código-fonte, entrar no diretório do projeto e compilar em modo de lançamento:
+\subsection{Compilação e execução}
+Obter o código-fonte e compilar sempre em modo otimizado (\cmd{--release}):
 \begin{lstlisting}[language=bash]
 git clone git@github.com:Olen1962/bsdconqueror.git
 cd bsdconqueror
@@ -162,36 +170,64 @@ cargo build --release
 ./target/release/bsdconqueror
 \end{lstlisting}
 
-\textbf{Importante:} utilizar sempre \cmd{--release}. A pesquisa percorre a memória byte a byte e, em modo de depuração (\textit{debug}), é significativamente mais lenta.
+Ou através do \cmd{Makefile} fornecido (compatível com \cmd{bmake} no FreeBSD e GNU \cmd{make}):
+\begin{lstlisting}[language=bash]
+make
+./target/release/bsdconqueror
+\end{lstlisting}
+
+\textbf{Importante:} utilizar sempre \cmd{--release} (ou \cmd{make}). A varredura byte a byte em modo \textit{debug} é excessivamente lenta.
+
+\subsection{Instalação no FreeBSD}
+O \cmd{Makefile} instala o binário, o ficheiro \cmd{bsdconqueror.desktop} e os ícones (PNG 128x128 e SVG):
+\begin{lstlisting}[language=bash]
+make install            # instala em /usr/local por omissao
+make install-strip      # instala e remove simbolos com strip -s
+make PREFIX=/usr install
+make DESTDIR=/tmp/pkg PREFIX=/usr/local install
+make uninstall
+\end{lstlisting}
+
+\subsection{Verificação e testes}
+\begin{lstlisting}[language=bash]
+make check              # cargo check
+make test               # testes unitarios e teste basico de dummy_target
+make clippy             # cargo clippy --all-targets -- -D warnings
+make fmt                # cargo fmt
+make translations       # atualiza po/bsdconqueror.pot e valida os .po
+\end{lstlisting}
+
+Os testes unitários não executam \cmd{ptrace} real; a leitura e escrita de memória em processos continuam a exigir validação manual com um processo alvo no FreeBSD.
 
 \section{Permissões}
 
-Para analisar processos do mesmo utilizador, não é necessário executar a aplicação como root, desde que o parâmetro \cmd{security.bsd.unprivileged_proc_debug} esteja definido como \cmd{1}, que é o valor por omissão no FreeBSD.
+Para analisar processos do mesmo utilizador, não é necessário executar a aplicação como \cmd{root}, desde que o parâmetro \cmd{security.bsd.unprivileged_proc_debug} esteja definido como \cmd{1} (valor predefinido no FreeBSD).
 
-Para analisar processos pertencentes a outros utilizadores (incluindo \cmd{root}), ou quando esse parâmetro está definido como \cmd{0}, é necessário executar o BSDConqueror como root.
+Para analisar processos pertencentes a outros utilizadores (incluindo \cmd{root}), ou quando esse \cmd{sysctl} está definido como \cmd{0}, é necessário executar o BSDConqueror como \cmd{root}.
 
-Se surgir uma mensagem semelhante a \cmd{PT_ATTACH falhou ... Operation not permitted}, deve verificar-se se as permissões necessárias estão disponíveis.
+Se surgir a mensagem \cmd{PT_ATTACH falhou ... Operation not permitted}, falta uma destas permissões.
 
-\section{Funcionamento interno e implicações}
+\section{Funcionamento interno e cuidados}
 
-O programa anexa-se temporariamente ao processo de destino através de \cmd{ptrace}, usando \cmd{PT_ATTACH}. A leitura e a escrita da memória são efetuadas com \cmd{PT_IO}; em seguida, o processo é imediatamente desanexado.
+O programa anexa-se temporariamente ao processo de destino através de \cmd{ptrace} (\cmd{PT_ATTACH}), lê e escreve memória com \cmd{PT_IO} e desanexa-se imediatamente a seguir, mantendo as secções anexadas o mais curtas possível.
 
 \subsection{Pausas do processo de destino}
 \begin{itemize}
-  \item Enquanto está anexado, o processo de destino fica parado. A primeira pesquisa pode demorar vários segundos e, durante esse período, o programa analisado fica congelado.
-  \item Com locks ativos, ocorre uma pausa muito curta a cada 0,3 segundos.
+  \item Enquanto está anexado, o processo de destino fica parado. A primeira pesquisa pode demorar vários segundos e, durante esse período, o programa analisado permanece congelado.
+  \item As pesquisas seguintes e a sincronização são muito mais rápidas porque o \textit{attach} dura apenas o tempo necessário para ler ou escrever os candidatos agrupados.
+  \item Com bloqueios ativos, ocorre uma pausa muito curta a cada 0,3 segundos.
 \end{itemize}
 
 \subsection{Cuidados ao editar memória}
 \begin{itemize}
-  \item Alterar a memória de um programa pode provocar comportamento inesperado ou danificar os dados. Recomenda-se fazer cópias de segurança dos ficheiros de gravação (\textit{saves}).
+  \item Alterar a memória de um programa pode provocar comportamento inesperado ou danificar dados. Recomenda-se fazer cópias de segurança dos ficheiros de gravação (\textit{saves}).
   \item Escrever 4 bytes num valor que ocupa apenas 2 bytes também altera os 2 bytes seguintes, que podem pertencer a outra variável. Em caso de dúvida, deve utilizar-se a opção de 2 bytes.
 \end{itemize}
 
 \section{Atalhos de teclado}
 
 \begin{center}
-\begin{tabularx}{0.88\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.30\textwidth}}
+\begin{tabularx}{0.88\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.34\textwidth}}
 \toprule
 \textbf{Ação} & \textbf{Atalho} \\
 \midrule
@@ -201,88 +237,115 @@ Editar a descrição & Duplo clique em Description \\
 Selecionar tudo na lista inferior & \key{Ctrl+A} \\
 Remover linhas selecionadas & \key{Delete} \\
 Desselecionar & \key{Esc} \\
-Alterar o zoom & \key{Ctrl} + roda do rato \\
+Alterar o zoom & \key{Ctrl} + roda do rato (\key{Ctrl +}/\key{-}/\key{0}) \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 \section{Preferências e configuração}
 
-As preferências são guardadas no ficheiro:
+As preferências são guardadas em formato INI simples no ficheiro:
 \begin{lstlisting}
 ~/.config/bsdconqueror/config.ini
 \end{lstlisting}
 
-Se a variável de ambiente \cmd{XDG_CONFIG_HOME} estiver definida, a configuração é guardada no diretório correspondente, dentro de \cmd{bsdconqueror/}. O ficheiro é texto simples. Para repor os valores por omissão, basta apagá-lo.
+Se a variável de ambiente \cmd{XDG_CONFIG_HOME} estiver definida, a configuração é guardada em \cmd{$XDG_CONFIG_HOME/bsdconqueror/config.ini}. Para repor todos os valores por omissão, basta apagar o ficheiro.
+
+Entre as chaves persistidas incluem-se \cmd{unknown_width}, \cmd{search_mode} (\cmd{increased}, \cmd{decreased}, \cmd{changed}, \cmd{unchanged}, \cmd{equal}), \cmd{lang} e \cmd{theme} (\cmd{light}, \cmd{dark} ou \cmd{system}).
 
 \section{Limitações conhecidas}
 \begin{itemize}
-  \item Apenas são suportados valores inteiros; não existe ainda suporte para \cmd{float} ou \cmd{double}.
-  \item Valores de 1 byte entre 128 e 255 são apresentados como negativos.
-  \item O número máximo de endereços candidatos por pesquisa é de 16 milhões.
+  \item Valores de 1 byte entre 128 e 255 são apresentados como números negativos com sinal.
+  \item A pesquisa exata está limitada a 16 milhões de endereços candidatos; a pesquisa de valor desconhecido está limitada a 8 milhões (e guarda também um \cmd{Num} por endereço).
+  \item O histórico de \key{Undo} guarda até 5 listas anteriores (máximo de 2 milhões de candidatos no modo exato; 1 milhão no modo desconhecido).
   \item Apenas são percorridas regiões de memória com permissões de leitura e escrita; dispositivos e \textit{guard pages} ficam excluídos.
-  \item Não existe pesquisa de ponteiros nem pesquisa de valores desconhecidos.
+  \item \textbf{Sem pesquisa de ponteiros:} o programa não resolve cadeias de ponteiros multinível. Para o público-alvo principal no FreeBSD -- emuladores como \textbf{DOSBox}, ScummVM e jogos retro -- isso raramente é necessário, pois a memória emulada opera em blocos contíguos e estáticos, sem ASLR nem alocações dinâmicas complexas.
 \end{itemize}
 
-\section{Estrutura do projeto}
+\section{Arquitetura e convenções de desenvolvimento}
 
-A organização atual do código-fonte é a seguinte:
+Esta secção resume as convenções técnicas documentadas em \cmd{AGENTS.md} para quem mantém ou contribui para o código.
+
+\subsection{Estrutura do projeto}
 \begin{lstlisting}
 src/
-|-- main.rs          ponto de entrada
+|-- main.rs                 ponto de entrada (eframe/egui)
+|-- i18n.rs                 traducoes embutidas via ficheiros .po (tr, trf, n_)
 |-- core/
-|   `-- scanner.rs   ptrace, procstat, pesquisa e escrita de memória
+|   `-- scanner.rs          ptrace, procstat, varredura, filtragem e locks
 |-- ui/
-|   `-- mod.rs       interface gráfica (egui)
-`-- icons/           ícones PNG embebidos no executável
-
-link_icons.sh        (opcional): copia ícones de um tema do sistema
-                     para src/icons
+|   `-- mod.rs              interface grafica, atalhos e preferencias
+|-- bin/
+|   `-- dummy_target.rs     processo alvo auxiliar para testes de integracao
+`-- icons/                  icones PNG embutidos (originais em svg/)
+po/                         ficheiros .po (12 traducoes + bsdconqueror.pot)
+tests/
+`-- integration_scan.rs     teste basico do binario dummy_target
+tools/
+|-- extract_po.py           extrai strings de src/**/*.rs para .pot e valida .po
+`-- make_icons.py           regenera icones PNG/SVG (Python 3 + Pillow)
+Doc/
+|-- USAGE.md                manual resumido do utilizador em ingles
+`-- bsdconqueror.tex        fonte LaTeX deste manual
 \end{lstlisting}
 
-A interface gráfica não bloqueia durante as operações de pesquisa: o scanner é executado numa thread própria e comunica com a interface através de canais.
-
-\section{Próximos passos}
-
-As funcionalidades planeadas para desenvolvimento futuro são:
+\subsection{Threading e leitura em lote}
 \begin{itemize}
-  \item Desfazer (\textit{rollback}) a última pesquisa.
-  \item Adicionar menus: Ficheiro, Ver e Ajuda.
-  \item Implementar traduções através de ficheiros \cmd{.po}.
-  \item Adicionar pesquisa de valores \cmd{float} e \cmd{double}.
+  \item O scanner corre numa thread própria e comunica com a UI por canais (\cmd{mpsc}); a interface nunca bloqueia durante uma pesquisa longa.
+  \item Nas pesquisas seguintes (\cmd{next_scan} e \cmd{unknown_next_scan}), os candidatos são ordenados por endereço e agrupados pela função \cmd{group_into_batches} em janelas contíguas dentro de páginas de 4 KB, reduzindo drasticamente o número de chamadas \cmd{PT_IO}.
 \end{itemize}
 
-\section{Histórico de versões}
+\subsection{Larguras, tipo \cmd{Num} e empacotamento}
+\begin{itemize}
+  \item Códigos de largura em \cmd{ALL_WIDTHS = [1, 2, 4, 5, 6, 8]}: \cmd{1}, \cmd{2}, \cmd{4} e \cmd{8} representam inteiros (tamanho em bytes); \cmd{5} representa \cmd{float} (4 bytes) e \cmd{6} representa \cmd{double} (8 bytes). O código não equivale ao tamanho em memória -- utilizar sempre \cmd{byte_len()}.
+  \item Os valores usam o tipo \cmd{Num} (\cmd{Int(i64)}, \cmd{F32(f32)}, \cmd{F64(f64)}), com conversão via \cmd{decode()}, \cmd{pattern()} e \cmd{parse_num()} (em \cmd{src/ui/mod.rs}).
+  \item O modo exato compara \textbf{bytes}; o modo desconhecido compara valores \cmd{Num} através de \cmd{Comparison} e \cmd{matches_comparison()}.
+  \item Cada candidato é empacotado num \cmd{u64}: endereço nos 61 bits baixos e código de largura nos 3 bits altos (\cmd{TAG_SHIFT = 61}, \cmd{pack()}/\cmd{unpack()}).
+  \item Em \cmd{src/ui/mod.rs}, o índice 7 de \cmd{SCAN_NAMES}/\cmd{scan_widths()} corresponde ao modo \key{Auto} e o índice 8 ao modo de valor desconhecido (que usa \cmd{unknown_width}).
+\end{itemize}
 
+\subsection{Fluxo de traduções}
+Ao acrescentar ou alterar frases em \cmd{tr()}, \cmd{trf()} ou \cmd{n_()}:
+\begin{enumerate}
+  \item Escrever a frase em inglês no código-fonte.
+  \item Atualizar o molde com \cmd{python3 tools/extract_po.py} (ou \cmd{make pot}) e preencher os \cmd{msgstr} nos ficheiros \cmd{po/*.po}.
+  \item Garantir que todos os marcadores \cmd{\{\}} coincidem entre original e tradução (verificado pelo teste \cmd{traducoes_tem_os_mesmos_marcadores} em \cmd{src/i18n.rs}).
+\end{enumerate}
+
+\section{Histórico de versões e próximos passos}
+
+\subsection{Histórico de versões (Changelog)}
 \begin{center}
-\begin{tabularx}{0.88\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth} X}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}p{0.16\textwidth} X}
 \toprule
-\textbf{Versão} & \textbf{Descrição} \\
+\textbf{Versão} & \textbf{Alterações} \\
 \midrule
-0.20.0 & Scanner nativo baseado em \cmd{ptrace}/\cmd{procstat}, sem dependência do scanmem. \\
-0.12.x & Linha de versões que utilizava o scanmem; última versão preservada na etiqueta \cmd{scanmem-final}. \\
+0.30.0 & Pesquisa de \cmd{float}/\cmd{double} com tolerância épsilon; modo de valor desconhecido (\key{Increased}, \key{Decreased}, \key{Changed}, \key{Unchanged}, \key{Equal to}); histórico de \key{Undo} (até 5 passos); leitura em lote por páginas de 4 KB; traduções embutidas para 13 idiomas; integração desktop e instalação FreeBSD via \cmd{Makefile}. \\
+0.20.0 & Scanner nativo em FreeBSD baseado em \cmd{ps}, \cmd{procstat} e \cmd{ptrace(2)} (\cmd{PT_ATTACH}/\cmd{PT_IO}), sem dependência do \cmd{scanmem}. \\
+0.12.x & Linha inicial baseada no \cmd{scanmem}; última versão preservada na etiqueta Git \cmd{scanmem-final}. \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
+\subsection{Próximos passos (Roadmap)}
+\begin{itemize}
+  \item Suporte a inteiros sem sinal (\textit{unsigned}), apresentando por exemplo valores de 1 byte no intervalo \cmd{0..255}.
+  \item Testes de integração com um processo alvo real em execução no FreeBSD (uma vez que \cmd{ptrace} não corre nos testes unitários).
+\end{itemize}
+
 \section{Licença e condições de utilização}
 
-O projeto é disponibilizado sob a licença \textbf{Unlicense}, sendo declarado de domínio público. Nos termos indicados pelo projeto, qualquer pessoa pode copiar, editar, modificar, compilar, publicar, vender ou distribuir o código, para fins comerciais ou não comerciais. Não é obrigatório atribuir créditos ao autor ou ao projeto.
+O trabalho original deste projeto (código-fonte, ícones e documentação) é disponibilizado em \textbf{domínio público} sob a licença \textbf{Unlicense} (\cmd{LICENSE}). Qualquer pessoa pode copiar, editar, modificar, compilar, publicar, vender ou distribuir o projeto, para fins comerciais ou não comerciais, sem necessidade de atribuição de créditos.
 
-O programa é fornecido \textbf{sem qualquer garantia}, expressa ou implícita, e no estado em que se encontra (\textit{as is}). Os autores não assumem responsabilidade por danos ou perdas decorrentes da sua utilização, incluindo perda de dados ou de ficheiros de gravação.
+O programa é fornecido \textbf{sem qualquer garantia}, expressa ou implícita (\textit{as is}). Os autores não assumem responsabilidade por danos ou perdas decorrentes da sua utilização, incluindo perda de dados ou de ficheiros de gravação.
 
-\subsection{Exceções}
-
-Mantêm as respetivas licenças:
-\begin{itemize}
-  \item As bibliotecas utilizadas, incluindo egui/eframe e outras dependências obtidas através de \cmd{cargo}.
-  \item Os ícones incluídos em \cmd{src/icons}, provenientes de temas de ícones do sistema e do GameConqueror. Para que todos os elementos distribuídos pelo projeto sejam livres de dependências desses recursos, os ícones podem ser substituídos por ícones próprios.
-\end{itemize}
+\subsection{Componentes de terceiros}
+As bibliotecas externas obtidas através do \cmd{cargo} (como \cmd{egui}/\cmd{eframe} e restantes dependências declaradas em \cmd{Cargo.toml}/\cmd{Cargo.lock}) mantêm os respetivos direitos e licenças originais.
 
 \vfill
 \begin{center}
   \small\color{muted}
-  BSDConqueror --- documentação do projeto\\
+  BSDConqueror 0.30.0 --- documentação do projeto\\
   \url{https://github.com/Olen1962/bsdconqueror}
 \end{center}
 
