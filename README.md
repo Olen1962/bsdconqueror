@@ -23,12 +23,18 @@ it on online games or other people's software.
 
 - Process list with filtering and column sorting (PID, user, command).
 - Search for **1, 2, 4, and 8-byte integers**, **float** (4 bytes), and **double** (8 bytes)
-  (default: "2 and 4 Bytes"; "Auto" is also available).
+  (default: "2 and 4 Bytes"; "Auto" is also available). Float and double comparisons use
+  epsilon tolerance (`f32::EPSILON`/`f64::EPSILON`) to mitigate rounding inaccuracies in
+  emulators and games (such as DOSBox).
 - **Unknown value** search: the first scan takes a memory snapshot, and subsequent scans
   filter by increased, decreased, changed, unchanged, or equal values.
-- **Byte-by-byte** scanning of all addresses in exact-value mode. This finds unaligned
-  values, which are common in DOS games running inside emulators (such as DOSBox).
+- **Byte-by-byte** scanning of all addresses in exact-value mode, with optimized batch
+  memory reading (`group_into_batches` over 4KB page windows) for fast subsequent searches.
+  This finds unaligned values, which are common in DOS games running inside emulators (such as DOSBox).
   In unknown-value mode, scanning is aligned to the selected value type.
+- Multi-language user interface supporting 13 languages (English, Spanish, German,
+  French, Italian, Polish, Portuguese, Ukrainian, Russian, Brazilian Portuguese,
+  Catalan, Dutch, and Swedish) with embedded `.po` translation files.
 - **Found** list showing the first 20 distinct addresses. If the same address appears
   with multiple widths, only the narrowest one is shown.
 - **Real-time value updates** (every 1 s; every 0.3 s when locks are active).

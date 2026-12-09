@@ -13,7 +13,7 @@ use std::fmt::Display;
 use std::sync::{OnceLock, RwLock};
 
 /// Idiomas disponíveis: (código, nome mostrado no menu).
-pub const LANGUAGES: [(&str, &str); 7] = [
+pub const LANGUAGES: [(&str, &str); 13] = [
     ("en", "English"),
     ("es", "Español"),
     ("de", "Deutsch"),
@@ -21,6 +21,12 @@ pub const LANGUAGES: [(&str, &str); 7] = [
     ("it", "Italiano"),
     ("pl", "Polski"),
     ("pt", "Português"),
+    ("uk", "Українська"),
+    ("ru", "Русский"),
+    ("pt-BR", "Português do Brasil"),
+    ("ca", "Català"),
+    ("nl", "Nederlands"),
+    ("sv", "Svenska"),
 ];
 
 /// Os ficheiros .po são embebidos no executável: não é preciso instalar nada.
@@ -32,14 +38,26 @@ const DE_PO: &str = include_str!("../po/de.po");
 const FR_PO: &str = include_str!("../po/fr.po");
 const PL_PO: &str = include_str!("../po/pl.po");
 const IT_PO: &str = include_str!("../po/it.po");
+const UK_PO: &str = include_str!("../po/uk.po");
+const RU_PO: &str = include_str!("../po/ru.po");
+const PT_BR_PO: &str = include_str!("../po/pt_BR.po");
+const CA_PO: &str = include_str!("../po/ca.po");
+const NL_PO: &str = include_str!("../po/nl.po");
+const SV_PO: &str = include_str!("../po/sv.po");
 
-const PO_FILES: [(&str, &str); 6] = [
+const PO_FILES: [(&str, &str); 12] = [
     ("pt", PT_PO),
     ("es", ES_PO),
     ("de", DE_PO),
     ("fr", FR_PO),
     ("pl", PL_PO),
     ("it", IT_PO),
+    ("uk", UK_PO),
+    ("ru", RU_PO),
+    ("pt-BR", PT_BR_PO),
+    ("ca", CA_PO),
+    ("nl", NL_PO),
+    ("sv", SV_PO),
 ];
 
 struct State {
@@ -58,10 +76,17 @@ fn state() -> &'static RwLock<State> {
     })
 }
 
-/// Muda o idioma ("en" ou "pt"). Qualquer outro código fica em inglês.
+fn find_po(code: &str) -> Option<(&'static str, &'static str)> {
+    PO_FILES
+        .iter()
+        .find(|(c, _)| c.eq_ignore_ascii_case(code))
+        .copied()
+}
+
+/// Muda o idioma ("en", "pt", "pt-BR", etc.). Qualquer outro código fica em inglês.
 pub fn set_language(code: &str) {
-    let (lang, table) = match PO_FILES.iter().find(|(c, _)| *c == code) {
-        Some((c, po)) => (*c, parse_po(po)),
+    let (lang, table) = match find_po(code) {
+        Some((c, po)) => (c, parse_po(po)),
         None => ("en", HashMap::new()), // inglês: as próprias frases do código
     };
     if let Ok(mut s) = state().write() {
@@ -79,16 +104,27 @@ pub fn language() -> String {
 }
 
 /// Idioma do sistema, pelas variáveis LC_ALL, LC_MESSAGES e LANG
-/// ("pt_PT.UTF-8" -> "pt"). Se não for um idioma que tenhamos, "en".
+/// ("pt_PT.UTF-8" -> "pt", "pt_BR.UTF-8" -> "pt-BR"). Se não for um idioma que tenhamos, "en".
 pub fn system_language() -> String {
     for var in ["LC_ALL", "LC_MESSAGES", "LANG"] {
         if let Ok(v) = std::env::var(var) {
             if v.is_empty() {
                 continue;
             }
-            let code = v.split(['_', '.', '@']).next().unwrap_or("").to_lowercase();
-            if LANGUAGES.iter().any(|(c, _)| *c == code) {
-                return code;
+            let base = v.split(['.', '@']).next().unwrap_or("");
+            let normalized = base.replace('_', "-");
+            if let Some((lang, _)) = LANGUAGES
+                .iter()
+                .find(|(c, _)| c.eq_ignore_ascii_case(&normalized))
+            {
+                return (*lang).to_string();
+            }
+            let code = base.split('_').next().unwrap_or("").to_lowercase();
+            if let Some((lang, _)) = LANGUAGES
+                .iter()
+                .find(|(c, _)| c.eq_ignore_ascii_case(&code))
+            {
+                return (*lang).to_string();
             }
             return "en".to_string();
         }
@@ -253,6 +289,23 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn todos_os_idiomas_de_languages_tem_po() {
+        assert_eq!(PO_FILES.len() + 1, LANGUAGES.len());
+        for (code, _) in LANGUAGES {
+            if code == "en" {
+                assert!(find_po(code).is_none());
+            } else {
+                let (resolved, po) =
+                    find_po(code).unwrap_or_else(|| panic!("Falta ficheiro .po para {}", code));
+                assert_eq!(resolved, code);
+                assert!(!parse_po(po).is_empty());
+            }
+        }
+        // Compatibilidade com variantes em minúsculas guardadas em config antiga
+        assert_eq!(find_po("pt-br").map(|(c, _)| c), Some("pt-BR"));
     }
 
     #[test]

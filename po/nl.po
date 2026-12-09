@@ -1,0 +1,560 @@
+# Ficheiro de tradução para nl do BSDConqueror.
+msgid ""
+msgstr ""
+"Project-Id-Version: BSDConqueror\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+
+#: src/ui/mod.rs:30
+msgid "2 and 4 Bytes"
+msgstr "2 en 4 bytes"
+
+#: src/ui/mod.rs:31
+#: src/ui/mod.rs:142
+msgid "1 Byte"
+msgstr "1 byte"
+
+#: src/ui/mod.rs:32
+#: src/ui/mod.rs:143
+msgid "2 Bytes"
+msgstr "2 bytes"
+
+#: src/ui/mod.rs:33
+#: src/ui/mod.rs:144
+msgid "4 Bytes"
+msgstr "4 bytes"
+
+#: src/ui/mod.rs:34
+#: src/ui/mod.rs:145
+msgid "8 Bytes"
+msgstr "8 bytes"
+
+#: src/ui/mod.rs:35
+#: src/ui/mod.rs:140
+msgid "Float 4 bytes"
+msgstr "Float 4 bytes"
+
+#: src/ui/mod.rs:36
+#: src/ui/mod.rs:141
+msgid "Double 8 bytes"
+msgstr "Double 8 bytes"
+
+#: src/ui/mod.rs:37
+msgid "Auto (1, 2, 4, Float and Double)"
+msgstr "Automatisch (1, 2, 4, Float en Double)"
+
+#: src/ui/mod.rs:38
+msgid "Unknown value"
+msgstr "Onbekende waarde"
+
+#: src/ui/mod.rs:48
+msgid "Increased"
+msgstr "Gestegen"
+
+#: src/ui/mod.rs:49
+msgid "Decreased"
+msgstr "Gedaald"
+
+#: src/ui/mod.rs:50
+msgid "Changed"
+msgstr "Gewijzigd"
+
+#: src/ui/mod.rs:51
+msgid "Unchanged"
+msgstr "Ongewijzigd"
+
+#: src/ui/mod.rs:52
+msgid "Equal to"
+msgstr "Gelijk aan"
+
+#: src/ui/mod.rs:919
+#: src/ui/mod.rs:2354
+msgid "Select a process, type a value and search (processes of other users require root)."
+msgstr "Selecteer een proces, typ een waarde en zoek (processen van andere gebruikers vereisen root)."
+
+#: src/ui/mod.rs:1037
+msgid "{} processes listed."
+msgstr "{} processen weergegeven."
+
+#: src/ui/mod.rs:1056
+#: src/ui/mod.rs:2352
+msgid "Process selected: {} (PID {})."
+msgstr "Geselecteerd proces: {} (PID {})."
+
+#: src/ui/mod.rs:1067
+msgid "BSDConqueror - Error"
+msgstr "BSDConqueror - Fout"
+
+#: src/ui/mod.rs:1068
+msgid "Select a process in the list first!"
+msgstr "Selecteer eerst een proces in de lijst!"
+
+#: src/ui/mod.rs:1080
+msgid "Snapshot: PID {}, type {}… (the process is paused during the scan)"
+msgstr "Momentopname: PID {}, type {}… (het proces wordt tijdens de scan gepauzeerd)"
+
+#: src/ui/mod.rs:1093
+#: src/ui/mod.rs:1130
+msgid "Type a value to search for."
+msgstr "Typ een waarde om naar te zoeken."
+
+#: src/ui/mod.rs:1096
+#: src/ui/mod.rs:1136
+msgid "BSDConqueror - Invalid input"
+msgstr "BSDConqueror - Ongeldige invoer"
+
+#: src/ui/mod.rs:1097
+#: src/ui/mod.rs:1137
+msgid "Enter a valid value to search for!"
+msgstr "Voer een geldige waarde in om te zoeken!"
+
+#: src/ui/mod.rs:1106
+msgid "Comparison '{}': PID {}, type {}… (the process is paused during the scan)"
+msgstr "Vergelijking '{}': PID {}, type {}… (het proces wordt tijdens de scan gepauzeerd)"
+
+#: src/ui/mod.rs:1143
+#: src/ui/mod.rs:1275
+#: src/ui/mod.rs:2035
+#: src/ui/mod.rs:2399
+msgid "Search"
+msgstr "Zoeken"
+
+#: src/ui/mod.rs:1145
+#: src/ui/mod.rs:1277
+#: src/ui/mod.rs:2033
+msgid "Next Search"
+msgstr "Volgende zoekopdracht"
+
+#: src/ui/mod.rs:1149
+msgid "{}: PID {}, value {}… (Auto mode: may take a long time)"
+msgstr "{}: PID {}, waarde {}… (Auto-modus: kan lang duren)"
+
+#: src/ui/mod.rs:1154
+msgid "{}: PID {}, value {}… (the process is paused during the search)"
+msgstr "{}: PID {}, waarde {}… (het proces wordt tijdens het zoeken gepauzeerd)"
+
+#: src/ui/mod.rs:1182
+msgid "Undoing the last search…"
+msgstr "Laatste zoekopdracht ongedaan maken…"
+
+#: src/ui/mod.rs:1206
+msgid "Undone: {} addresses restored."
+msgstr "Ongedaan gemaakt: {} adressen hersteld."
+
+#: src/ui/mod.rs:1211
+#: src/ui/mod.rs:1308
+msgid "BSDConqueror - Execution error"
+msgstr "BSDConqueror - Uitvoeringsfout"
+
+#: src/ui/mod.rs:1212
+#: src/ui/mod.rs:1309
+msgid "Error: {}"
+msgstr "Fout: {}"
+
+#: src/ui/mod.rs:1241
+msgid "None of the {} addresses has the value {}. Current values (sample): {}."
+msgstr "Geen van de {} adressen heeft de waarde {}. Huidige waarden (voorbeeld): {}."
+
+#: src/ui/mod.rs:1245
+msgid "No addresses matched '{}'. Current values (sample): {}."
+msgstr "Geen adressen kwamen overeen met '{}'. Huidige waarden (voorbeeld): {}."
+
+#: src/ui/mod.rs:1268
+msgid "(limit reached: partial results)"
+msgstr "(limiet bereikt: gedeeltelijke resultaten)"
+
+#: src/ui/mod.rs:1280
+msgid "{}: no address with the value {}."
+msgstr "{}: geen adres met de waarde {}."
+
+#: src/ui/mod.rs:1282
+#: src/ui/mod.rs:1297
+msgid "{}: {} addresses (showing {}).{}"
+msgstr "{}: {} adressen (toont {}).{}"
+
+#: src/ui/mod.rs:1288
+#: src/ui/mod.rs:2343
+msgid "Snapshot: {} addresses of type {}.{}"
+msgstr "Momentopname: {} adressen van type {}.{}"
+
+#: src/ui/mod.rs:1295
+msgid "{}: no addresses."
+msgstr "{}: geen adressen."
+
+#: src/ui/mod.rs:1328
+msgid "Select a process before editing values."
+msgstr "Selecteer een proces voordat u waarden bewerkt."
+
+#: src/ui/mod.rs:1332
+msgid "Invalid value."
+msgstr "Ongeldige waarde."
+
+#: src/ui/mod.rs:1360
+msgid "Writing {} to {} address(es)…"
+msgstr "{} schrijven naar {} adres(sen)…"
+
+#: src/ui/mod.rs:1402
+msgid "BSDConqueror - Write error"
+msgstr "BSDConqueror - Schrijffout"
+
+#: src/ui/mod.rs:1403
+msgid "{} of {} writes failed.\n\n{}"
+msgstr "{} van {} schrijfbewerkingen mislukt.\n\n{}"
+
+#: src/ui/mod.rs:1413
+msgid "Value at {} changed to {}."
+msgstr "Waarde op {} gewijzigd naar {}."
+
+#: src/ui/mod.rs:1415
+msgid "Value {} written to {} address(es)."
+msgstr "Waarde {} geschreven naar {} adres(sen)."
+
+#: src/ui/mod.rs:1458
+msgid "Error locking value: {}"
+msgstr "Fout bij vergrendelen van waarde: {}"
+
+#: src/ui/mod.rs:1463
+msgid "Error accessing the process: {}"
+msgstr "Fout bij toegang tot het proces: {}"
+
+#: src/ui/mod.rs:1466
+msgid "Error accessing the process: {} — updates and locks disabled."
+msgstr "Fout bij toegang tot het proces: {} — updates en vergrendelingen uitgeschakeld."
+
+#: src/ui/mod.rs:1575
+msgid "Lock on: {} = {}"
+msgstr "Vergrendeling aan: {} = {}"
+
+#: src/ui/mod.rs:1579
+msgid "Cannot lock the value '{}'."
+msgstr "Kan de waarde '{}' niet vergrendelen."
+
+#: src/ui/mod.rs:1587
+msgid "Lock off: {}"
+msgstr "Vergrendeling uit: {}"
+
+#: src/ui/mod.rs:1596
+msgid "{} without a valid value"
+msgstr "{} zonder geldige waarde"
+
+#: src/ui/mod.rs:1600
+msgid "Lock on for {} address(es){}."
+msgstr "Vergrendeling ingeschakeld voor {} adres(sen){}."
+
+#: src/ui/mod.rs:1602
+msgid "Lock off for {} address(es)."
+msgstr "Vergrendeling uitgeschakeld voor {} adres(sen)."
+
+#: src/ui/mod.rs:1612
+msgid "All locks were turned off."
+msgstr "Alle vergrendelingen zijn uitgeschakeld."
+
+#: src/ui/mod.rs:1630
+msgid "Search reset."
+msgstr "Zoekopdracht hersteld."
+
+#: src/ui/mod.rs:1636
+msgid "Lower list cleared."
+msgstr "Onderste lijst gewist."
+
+#: src/ui/mod.rs:1674
+msgid "No description"
+msgstr "Geen beschrijving"
+
+#: src/ui/mod.rs:1680
+msgid "{} address(es) added; {} were already in the list."
+msgstr "{} adres(sen) toegevoegd; {} stonden al in de lijst."
+
+#: src/ui/mod.rs:1685
+msgid "{} address(es) added to the lower list."
+msgstr "{} adres(sen) toegevoegd aan de onderste lijst."
+
+#: src/ui/mod.rs:1693
+msgid "Select rows in the Found list first (Ctrl/Shift for several)."
+msgstr "Selecteer eerst rijen in de lijst Gevonden (Ctrl/Shift voor meerdere)."
+
+#: src/ui/mod.rs:1708
+msgid "Select rows in the lower list to remove them."
+msgstr "Selecteer rijen in de onderste lijst om ze te verwijderen."
+
+#: src/ui/mod.rs:1727
+msgid "{} row(s) removed from the list."
+msgstr "{} rij(en) uit de lijst verwijderd."
+
+#: src/ui/mod.rs:1754
+msgid "Select a row to edit its value."
+msgstr "Selecteer een rij om de waarde te bewerken."
+
+#: src/ui/mod.rs:1763
+#: src/ui/mod.rs:2341
+msgid "Found: {}"
+msgstr "Gevonden: {}"
+
+#: src/ui/mod.rs:1766
+msgid "Add Selected"
+msgstr "Selectie toevoegen"
+
+#: src/ui/mod.rs:1780
+#: src/ui/mod.rs:2156
+msgid "Address"
+msgstr "Adres"
+
+#: src/ui/mod.rs:1780
+#: src/ui/mod.rs:2157
+msgid "Type"
+msgstr "Type"
+
+#: src/ui/mod.rs:1780
+#: src/ui/mod.rs:2158
+msgid "Value"
+msgstr "Waarde"
+
+#: src/ui/mod.rs:1812
+msgid "Add to list"
+msgstr "Toevoegen aan lijst"
+
+#: src/ui/mod.rs:1817
+#: src/ui/mod.rs:2231
+msgid "Copy address"
+msgstr "Adres kopiëren"
+
+#: src/ui/mod.rs:1821
+#: src/ui/mod.rs:2235
+msgid "Copy value"
+msgstr "Waarde kopiëren"
+
+#: src/ui/mod.rs:1827
+#: src/ui/mod.rs:2116
+#: src/ui/mod.rs:2244
+#: src/ui/mod.rs:2294
+#: src/ui/mod.rs:2417
+msgid "Select all"
+msgstr "Alles selecteren"
+
+#: src/ui/mod.rs:1858
+msgid "Process selection"
+msgstr "Processelectie"
+
+#: src/ui/mod.rs:1863
+msgid "Filter process name, PID or user…"
+msgstr "Filter procesnaam, PID of gebruiker…"
+
+#: src/ui/mod.rs:1873
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+#: src/ui/mod.rs:1891
+msgid "PID"
+msgstr "PID"
+
+#: src/ui/mod.rs:1891
+msgid "User"
+msgstr "Gebruiker"
+
+#: src/ui/mod.rs:1891
+msgid "Process"
+msgstr "Proces"
+
+#: src/ui/mod.rs:1956
+msgid "Select this process"
+msgstr "Dit proces selecteren"
+
+#: src/ui/mod.rs:1961
+msgid "Copy PID"
+msgstr "PID kopiëren"
+
+#: src/ui/mod.rs:1965
+msgid "Copy name"
+msgstr "Naam kopiëren"
+
+#: src/ui/mod.rs:1971
+#: src/ui/mod.rs:2384
+msgid "Refresh processes"
+msgstr "Processen vernieuwen"
+
+#: src/ui/mod.rs:2002
+msgid "Selected: {}  |  PID: {}  |  User: {}"
+msgstr "Geselecteerd: {}  |  PID: {}  |  Gebruiker: {}"
+
+#: src/ui/mod.rs:2008
+msgid "No process selected"
+msgstr "Geen proces geselecteerd"
+
+#: src/ui/mod.rs:2015
+msgid "Value:"
+msgstr "Waarde:"
+
+#: src/ui/mod.rs:2018
+msgid "Value (only used with Equal to)"
+msgstr "Waarde (alleen gebruikt bij Gelijk aan)"
+
+#: src/ui/mod.rs:2020
+msgid "Value, e.g. 123456 or 1.5"
+msgstr "Waarde, bijv. 123456 of 1.5"
+
+#: src/ui/mod.rs:2042
+msgid "Undo"
+msgstr "Ongedaan maken"
+
+#: src/ui/mod.rs:2045
+#: src/ui/mod.rs:2403
+msgid "Undo last search"
+msgstr "Laatste zoekopdracht ongedaan maken"
+
+#: src/ui/mod.rs:2053
+msgid "Reset"
+msgstr "Herstellen"
+
+#: src/ui/mod.rs:2063
+msgid "Data type:"
+msgstr "Gegevenstype:"
+
+#: src/ui/mod.rs:2080
+msgid "Unknown value type:"
+msgstr "Type onbekende waarde:"
+
+#: src/ui/mod.rs:2095
+msgid "Comparison:"
+msgstr "Vergelijking:"
+
+#: src/ui/mod.rs:2106
+msgid "Native scan (ptrace): the target process is paused briefly while scanning. Lock: click the padlock to keep writing a value."
+msgstr "Systeemeigen scan (ptrace): het doelproces wordt kort gepauzeerd tijdens het scannen. Vergrendeling: klik op het hangslot om een waarde vast te zetten."
+
+#: src/ui/mod.rs:2120
+msgid "Clear results"
+msgstr "Resultaten wissen"
+
+#: src/ui/mod.rs:2124
+#: src/ui/mod.rs:2240
+msgid "Remove"
+msgstr "Verwijderen"
+
+#: src/ui/mod.rs:2127
+msgid "Remove the selected rows (Delete key)"
+msgstr "Geselecteerde rijen verwijderen (Delete-toets)"
+
+#: src/ui/mod.rs:2132
+#: src/ui/mod.rs:2392
+msgid "Quit"
+msgstr "Afsluiten"
+
+#: src/ui/mod.rs:2154
+msgid "Lock"
+msgstr "Vergrendelen"
+
+#: src/ui/mod.rs:2155
+msgid "Description"
+msgstr "Beschrijving"
+
+#: src/ui/mod.rs:2181
+msgid "Select rows in the Found list and use \"Add Selected\" (or double-click a row) to bring them here."
+msgstr "Selecteer rijen in de lijst Gevonden en gebruik \"Selectie toevoegen\" (of dubbelklik op een rij) om ze hierheen te brengen."
+
+#: src/ui/mod.rs:2216
+msgid "Edit value"
+msgstr "Waarde bewerken"
+
+#: src/ui/mod.rs:2220
+msgid "Edit description"
+msgstr "Beschrijving bewerken"
+
+#: src/ui/mod.rs:2225
+msgid "Unlock value"
+msgstr "Waarde ontgrendelen"
+
+#: src/ui/mod.rs:2225
+msgid "Lock value"
+msgstr "Waarde vergrendelen"
+
+#: src/ui/mod.rs:2298
+#: src/ui/mod.rs:2431
+msgid "Clear list"
+msgstr "Lijst wissen"
+
+#: src/ui/mod.rs:2382
+msgid "File"
+msgstr "Bestand"
+
+#: src/ui/mod.rs:2410
+msgid "Reset search"
+msgstr "Zoekopdracht herstellen"
+
+#: src/ui/mod.rs:2415
+msgid "List"
+msgstr "Lijst"
+
+#: src/ui/mod.rs:2424
+msgid "Remove selected"
+msgstr "Selectie verwijderen"
+
+#: src/ui/mod.rs:2436
+msgid "View"
+msgstr "Beeld"
+
+#: src/ui/mod.rs:2438
+msgid "Zoom in"
+msgstr "Inzoomen"
+
+#: src/ui/mod.rs:2444
+msgid "Zoom out"
+msgstr "Uitzoomen"
+
+#: src/ui/mod.rs:2450
+msgid "Reset zoom"
+msgstr "Zoom herstellen"
+
+#: src/ui/mod.rs:2457
+msgid "Theme"
+msgstr "Thema"
+
+#: src/ui/mod.rs:2460
+msgid "Light"
+msgstr "Licht"
+
+#: src/ui/mod.rs:2461
+msgid "Dark"
+msgstr "Donker"
+
+#: src/ui/mod.rs:2462
+msgid "System"
+msgstr "Systeem"
+
+#: src/ui/mod.rs:2471
+msgid "Language"
+msgstr "Taal"
+
+#: src/ui/mod.rs:2479
+msgid "Help"
+msgstr "Help"
+
+#: src/ui/mod.rs:2480
+#: src/ui/mod.rs:2510
+msgid "About BSDConqueror"
+msgstr "Over BSDConqueror"
+
+#: src/ui/mod.rs:2501
+msgid "(unavailable)"
+msgstr "(niet beschikbaar)"
+
+#: src/ui/mod.rs:2505
+msgid "Memory scanner and editor for FreeBSD."
+msgstr "Geheugenscanner en -editor voor FreeBSD."
+
+#: src/ui/mod.rs:2506
+msgid "Uses only native system tools: ptrace, procstat and ps."
+msgstr "Gebruikt alleen systeemeigen hulpprogramma's: ptrace, procstat en ps."
+
+#: src/ui/mod.rs:2507
+msgid "Public domain (Unlicense): free to use, no warranty."
+msgstr "Publiek domein (Unlicense): vrij te gebruiken, zonder garantie."
+
+#: src/ui/mod.rs:2508
+msgid "Preferences: {}"
+msgstr "Voorkeuren: {}"
+
+#: src/ui/mod.rs:2545
+msgid "OK"
+msgstr "OK"

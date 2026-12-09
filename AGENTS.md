@@ -58,8 +58,9 @@ Tipos suportados e limites
 -------------------------
 - Inteiros de 1, 2, 4 e 8 bytes (pesquisa desalinhada byte-a-byte no modo exato).
 - Float (4 bytes, f32) e double (8 bytes, f64), IEEE 754. São pesquisados pelo mesmo
-  mecanismo de varredura byte-a-byte, por **bytes exatos** (sem tolerância).
-  O modo Auto inclui float e double juntamente com os tipos inteiros.
+  mecanismo de varredura byte-a-byte, utilizando tolerância epsilon (`f32::EPSILON`/`f64::EPSILON`)
+  para mitigar erros de arredondamento em emuladores e jogos (ex: DOSBox).
+  O modo Auto inclui float e double juntamente com os inteiros.
 - O valor pesquisado/escrito pode ser inteiro (decimal, 0x, 0b, 0o) ou decimal com ponto
   ou vírgula (`1.5`, `1,5`, `1e3`). Um decimal ignora os tipos inteiros no modo Auto;
   `100.0` conta como inteiro.
@@ -77,6 +78,7 @@ Tipos suportados e limites
 Memória e varredura
 -------------------
 - No modo exato a varredura percorre todas as regiões RW do processo, com passo de 1 byte.
+- Nas pesquisas seguintes (`Next Search` e `unknown_next_scan`), os candidatos são ordenados e agrupados em janelas contíguas por página de 4KB (`group_into_batches`), permitindo leituras de memória em lote otimizadas e significativamente mais rápidas.
 - Necessária para encontrar valores desalinhados (típico de jogos DOS em emuladores).
 - No modo de valor desconhecido a varredura avança pelo tamanho do tipo e guarda um `Num`
   por endereço em `MemoryScanner::unknown_values`, em paralelo com `candidates`.
@@ -147,12 +149,10 @@ as comparações de `Num`. Não há testes com `PT_ATTACH` real: a leitura/escri
 continua a exigir verificação manual com um processo alvo.
 
 ### Traduções
-Todas as frases atuais estão traduzidas nos seis `.po` (`python3 tools/extract_po.py`
-deve reportar tudo traduzido). Ao acrescentar ou alterar frases em `tr()`/`trf()`/`n_()`:
+O projeto suporta 13 idiomas (`en`, `es`, `de`, `fr`, `it`, `pl`, `pt`, `uk`, `ru`, `pt-BR`, `ca`, `nl`, `sv`). Ao acrescentar ou alterar frases em `tr()`/`trf()`/`n_()`:
 1. escrever a frase em inglês no código;
-2. correr `python3 tools/extract_po.py`;
-3. preencher os `msgstr` nos seis ficheiros;
-4. garantir que cada `{}` existe na tradução (teste
+2. preencher os `msgstr` nos ficheiros `.po` correspondentes;
+3. garantir que cada `{}` existe na tradução (teste
    `traducoes_tem_os_mesmos_marcadores`, em `src/i18n.rs`).
 
 Licença

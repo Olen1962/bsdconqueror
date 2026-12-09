@@ -1,0 +1,560 @@
+# Ficheiro de tradução para sv do BSDConqueror.
+msgid ""
+msgstr ""
+"Project-Id-Version: BSDConqueror\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+
+#: src/ui/mod.rs:30
+msgid "2 and 4 Bytes"
+msgstr "2 och 4 bytes"
+
+#: src/ui/mod.rs:31
+#: src/ui/mod.rs:142
+msgid "1 Byte"
+msgstr "1 byte"
+
+#: src/ui/mod.rs:32
+#: src/ui/mod.rs:143
+msgid "2 Bytes"
+msgstr "2 bytes"
+
+#: src/ui/mod.rs:33
+#: src/ui/mod.rs:144
+msgid "4 Bytes"
+msgstr "4 bytes"
+
+#: src/ui/mod.rs:34
+#: src/ui/mod.rs:145
+msgid "8 Bytes"
+msgstr "8 bytes"
+
+#: src/ui/mod.rs:35
+#: src/ui/mod.rs:140
+msgid "Float 4 bytes"
+msgstr "Float 4 bytes"
+
+#: src/ui/mod.rs:36
+#: src/ui/mod.rs:141
+msgid "Double 8 bytes"
+msgstr "Double 8 bytes"
+
+#: src/ui/mod.rs:37
+msgid "Auto (1, 2, 4, Float and Double)"
+msgstr "Auto (1, 2, 4, Float och Double)"
+
+#: src/ui/mod.rs:38
+msgid "Unknown value"
+msgstr "Okänt värde"
+
+#: src/ui/mod.rs:48
+msgid "Increased"
+msgstr "Ökat"
+
+#: src/ui/mod.rs:49
+msgid "Decreased"
+msgstr "Minskat"
+
+#: src/ui/mod.rs:50
+msgid "Changed"
+msgstr "Ändrat"
+
+#: src/ui/mod.rs:51
+msgid "Unchanged"
+msgstr "Oförändrat"
+
+#: src/ui/mod.rs:52
+msgid "Equal to"
+msgstr "Lika med"
+
+#: src/ui/mod.rs:919
+#: src/ui/mod.rs:2354
+msgid "Select a process, type a value and search (processes of other users require root)."
+msgstr "Välj en process, skriv ett värde och sök (andra användares processer kräver root)."
+
+#: src/ui/mod.rs:1037
+msgid "{} processes listed."
+msgstr "{} processer listade."
+
+#: src/ui/mod.rs:1056
+#: src/ui/mod.rs:2352
+msgid "Process selected: {} (PID {})."
+msgstr "Process vald: {} (PID {})."
+
+#: src/ui/mod.rs:1067
+msgid "BSDConqueror - Error"
+msgstr "BSDConqueror - Fel"
+
+#: src/ui/mod.rs:1068
+msgid "Select a process in the list first!"
+msgstr "Välj en process i listan först!"
+
+#: src/ui/mod.rs:1080
+msgid "Snapshot: PID {}, type {}… (the process is paused during the scan)"
+msgstr "Ögonblicksbild: PID {}, typ {}… (processen pausas under sökningen)"
+
+#: src/ui/mod.rs:1093
+#: src/ui/mod.rs:1130
+msgid "Type a value to search for."
+msgstr "Skriv ett värde att söka efter."
+
+#: src/ui/mod.rs:1096
+#: src/ui/mod.rs:1136
+msgid "BSDConqueror - Invalid input"
+msgstr "BSDConqueror - Ogiltig inmatning"
+
+#: src/ui/mod.rs:1097
+#: src/ui/mod.rs:1137
+msgid "Enter a valid value to search for!"
+msgstr "Ange ett giltigt värde att söka efter!"
+
+#: src/ui/mod.rs:1106
+msgid "Comparison '{}': PID {}, type {}… (the process is paused during the scan)"
+msgstr "Jämförelse '{}': PID {}, typ {}… (processen pausas under sökningen)"
+
+#: src/ui/mod.rs:1143
+#: src/ui/mod.rs:1275
+#: src/ui/mod.rs:2035
+#: src/ui/mod.rs:2399
+msgid "Search"
+msgstr "Sök"
+
+#: src/ui/mod.rs:1145
+#: src/ui/mod.rs:1277
+#: src/ui/mod.rs:2033
+msgid "Next Search"
+msgstr "Nästa sökning"
+
+#: src/ui/mod.rs:1149
+msgid "{}: PID {}, value {}… (Auto mode: may take a long time)"
+msgstr "{}: PID {}, värde {}… (Autoläge: kan ta lång tid)"
+
+#: src/ui/mod.rs:1154
+msgid "{}: PID {}, value {}… (the process is paused during the search)"
+msgstr "{}: PID {}, värde {}… (processen pausas under sökningen)"
+
+#: src/ui/mod.rs:1182
+msgid "Undoing the last search…"
+msgstr "Ångrar senaste sökningen…"
+
+#: src/ui/mod.rs:1206
+msgid "Undone: {} addresses restored."
+msgstr "Ångrat: {} adresser återställda."
+
+#: src/ui/mod.rs:1211
+#: src/ui/mod.rs:1308
+msgid "BSDConqueror - Execution error"
+msgstr "BSDConqueror - Körningsfel"
+
+#: src/ui/mod.rs:1212
+#: src/ui/mod.rs:1309
+msgid "Error: {}"
+msgstr "Fel: {}"
+
+#: src/ui/mod.rs:1241
+msgid "None of the {} addresses has the value {}. Current values (sample): {}."
+msgstr "Ingen av de {} adresserna har värdet {}. Nuvarande värden (urval): {}."
+
+#: src/ui/mod.rs:1245
+msgid "No addresses matched '{}'. Current values (sample): {}."
+msgstr "Inga adresser matchade '{}'. Nuvarande värden (urval): {}."
+
+#: src/ui/mod.rs:1268
+msgid "(limit reached: partial results)"
+msgstr "(gräns nådd: partiella resultat)"
+
+#: src/ui/mod.rs:1280
+msgid "{}: no address with the value {}."
+msgstr "{}: ingen adress med värdet {}."
+
+#: src/ui/mod.rs:1282
+#: src/ui/mod.rs:1297
+msgid "{}: {} addresses (showing {}).{}"
+msgstr "{}: {} adresser (visar {}).{}"
+
+#: src/ui/mod.rs:1288
+#: src/ui/mod.rs:2343
+msgid "Snapshot: {} addresses of type {}.{}"
+msgstr "Ögonblicksbild: {} adresser av typen {}.{}"
+
+#: src/ui/mod.rs:1295
+msgid "{}: no addresses."
+msgstr "{}: inga adresser."
+
+#: src/ui/mod.rs:1328
+msgid "Select a process before editing values."
+msgstr "Välj en process innan du redigerar värden."
+
+#: src/ui/mod.rs:1332
+msgid "Invalid value."
+msgstr "Ogiltigt värde."
+
+#: src/ui/mod.rs:1360
+msgid "Writing {} to {} address(es)…"
+msgstr "Skriver {} till {} adress(er)…"
+
+#: src/ui/mod.rs:1402
+msgid "BSDConqueror - Write error"
+msgstr "BSDConqueror - Skrivfel"
+
+#: src/ui/mod.rs:1403
+msgid "{} of {} writes failed.\n\n{}"
+msgstr "{} av {} skrivningar misslyckades.\n\n{}"
+
+#: src/ui/mod.rs:1413
+msgid "Value at {} changed to {}."
+msgstr "Värdet vid {} ändrades till {}."
+
+#: src/ui/mod.rs:1415
+msgid "Value {} written to {} address(es)."
+msgstr "Värdet {} skrevs till {} adress(er)."
+
+#: src/ui/mod.rs:1458
+msgid "Error locking value: {}"
+msgstr "Fel vid låsning av värde: {}"
+
+#: src/ui/mod.rs:1463
+msgid "Error accessing the process: {}"
+msgstr "Fel vid åtkomst till processen: {}"
+
+#: src/ui/mod.rs:1466
+msgid "Error accessing the process: {} — updates and locks disabled."
+msgstr "Fel vid åtkomst till processen: {} — uppdateringar och lås inaktiverade."
+
+#: src/ui/mod.rs:1575
+msgid "Lock on: {} = {}"
+msgstr "Lås på: {} = {}"
+
+#: src/ui/mod.rs:1579
+msgid "Cannot lock the value '{}'."
+msgstr "Kan inte låsa värdet '{}'."
+
+#: src/ui/mod.rs:1587
+msgid "Lock off: {}"
+msgstr "Lås av: {}"
+
+#: src/ui/mod.rs:1596
+msgid "{} without a valid value"
+msgstr "{} utan giltigt värde"
+
+#: src/ui/mod.rs:1600
+msgid "Lock on for {} address(es){}."
+msgstr "Lås aktiverat för {} adress(er){}."
+
+#: src/ui/mod.rs:1602
+msgid "Lock off for {} address(es)."
+msgstr "Lås avaktiverat för {} adress(er)."
+
+#: src/ui/mod.rs:1612
+msgid "All locks were turned off."
+msgstr "Alla lås stängdes av."
+
+#: src/ui/mod.rs:1630
+msgid "Search reset."
+msgstr "Sökning återställd."
+
+#: src/ui/mod.rs:1636
+msgid "Lower list cleared."
+msgstr "Nedre listan rensad."
+
+#: src/ui/mod.rs:1674
+msgid "No description"
+msgstr "Ingen beskrivning"
+
+#: src/ui/mod.rs:1680
+msgid "{} address(es) added; {} were already in the list."
+msgstr "{} adress(er) tillagda; {} fanns redan i listan."
+
+#: src/ui/mod.rs:1685
+msgid "{} address(es) added to the lower list."
+msgstr "{} adress(er) tillagda i den nedre listan."
+
+#: src/ui/mod.rs:1693
+msgid "Select rows in the Found list first (Ctrl/Shift for several)."
+msgstr "Markera rader i listan Hittade först (Ctrl/Shift för flera)."
+
+#: src/ui/mod.rs:1708
+msgid "Select rows in the lower list to remove them."
+msgstr "Markera rader i den nedre listan för att ta bort dem."
+
+#: src/ui/mod.rs:1727
+msgid "{} row(s) removed from the list."
+msgstr "{} rad(er) borttagna från listan."
+
+#: src/ui/mod.rs:1754
+msgid "Select a row to edit its value."
+msgstr "Markera en rad för att redigera dess värde."
+
+#: src/ui/mod.rs:1763
+#: src/ui/mod.rs:2341
+msgid "Found: {}"
+msgstr "Hittade: {}"
+
+#: src/ui/mod.rs:1766
+msgid "Add Selected"
+msgstr "Lägg till markerade"
+
+#: src/ui/mod.rs:1780
+#: src/ui/mod.rs:2156
+msgid "Address"
+msgstr "Adress"
+
+#: src/ui/mod.rs:1780
+#: src/ui/mod.rs:2157
+msgid "Type"
+msgstr "Typ"
+
+#: src/ui/mod.rs:1780
+#: src/ui/mod.rs:2158
+msgid "Value"
+msgstr "Värde"
+
+#: src/ui/mod.rs:1812
+msgid "Add to list"
+msgstr "Lägg till i listan"
+
+#: src/ui/mod.rs:1817
+#: src/ui/mod.rs:2231
+msgid "Copy address"
+msgstr "Kopiera adress"
+
+#: src/ui/mod.rs:1821
+#: src/ui/mod.rs:2235
+msgid "Copy value"
+msgstr "Kopiera värde"
+
+#: src/ui/mod.rs:1827
+#: src/ui/mod.rs:2116
+#: src/ui/mod.rs:2244
+#: src/ui/mod.rs:2294
+#: src/ui/mod.rs:2417
+msgid "Select all"
+msgstr "Markera allt"
+
+#: src/ui/mod.rs:1858
+msgid "Process selection"
+msgstr "Processval"
+
+#: src/ui/mod.rs:1863
+msgid "Filter process name, PID or user…"
+msgstr "Filtrera processnamn, PID eller användare…"
+
+#: src/ui/mod.rs:1873
+msgid "Refresh"
+msgstr "Uppdatera"
+
+#: src/ui/mod.rs:1891
+msgid "PID"
+msgstr "PID"
+
+#: src/ui/mod.rs:1891
+msgid "User"
+msgstr "Användare"
+
+#: src/ui/mod.rs:1891
+msgid "Process"
+msgstr "Process"
+
+#: src/ui/mod.rs:1956
+msgid "Select this process"
+msgstr "Välj denna process"
+
+#: src/ui/mod.rs:1961
+msgid "Copy PID"
+msgstr "Kopiera PID"
+
+#: src/ui/mod.rs:1965
+msgid "Copy name"
+msgstr "Kopiera namn"
+
+#: src/ui/mod.rs:1971
+#: src/ui/mod.rs:2384
+msgid "Refresh processes"
+msgstr "Uppdatera processer"
+
+#: src/ui/mod.rs:2002
+msgid "Selected: {}  |  PID: {}  |  User: {}"
+msgstr "Vald: {}  |  PID: {}  |  Användare: {}"
+
+#: src/ui/mod.rs:2008
+msgid "No process selected"
+msgstr "Ingen process vald"
+
+#: src/ui/mod.rs:2015
+msgid "Value:"
+msgstr "Värde:"
+
+#: src/ui/mod.rs:2018
+msgid "Value (only used with Equal to)"
+msgstr "Värde (används endast med Lika med)"
+
+#: src/ui/mod.rs:2020
+msgid "Value, e.g. 123456 or 1.5"
+msgstr "Värde, t.ex. 123456 eller 1.5"
+
+#: src/ui/mod.rs:2042
+msgid "Undo"
+msgstr "Ångra"
+
+#: src/ui/mod.rs:2045
+#: src/ui/mod.rs:2403
+msgid "Undo last search"
+msgstr "Ångra senaste sökning"
+
+#: src/ui/mod.rs:2053
+msgid "Reset"
+msgstr "Återställ"
+
+#: src/ui/mod.rs:2063
+msgid "Data type:"
+msgstr "Datatyp:"
+
+#: src/ui/mod.rs:2080
+msgid "Unknown value type:"
+msgstr "Okänd värdetyp:"
+
+#: src/ui/mod.rs:2095
+msgid "Comparison:"
+msgstr "Jämförelse:"
+
+#: src/ui/mod.rs:2106
+msgid "Native scan (ptrace): the target process is paused briefly while scanning. Lock: click the padlock to keep writing a value."
+msgstr "Inbyggd sökning (ptrace): målprocessen pausas kort under sökningen. Lås: klicka på hänglåset för att hålla ett värde fast."
+
+#: src/ui/mod.rs:2120
+msgid "Clear results"
+msgstr "Rensa resultat"
+
+#: src/ui/mod.rs:2124
+#: src/ui/mod.rs:2240
+msgid "Remove"
+msgstr "Ta bort"
+
+#: src/ui/mod.rs:2127
+msgid "Remove the selected rows (Delete key)"
+msgstr "Ta bort markerade rader (Delete-tangenten)"
+
+#: src/ui/mod.rs:2132
+#: src/ui/mod.rs:2392
+msgid "Quit"
+msgstr "Avsluta"
+
+#: src/ui/mod.rs:2154
+msgid "Lock"
+msgstr "Lås"
+
+#: src/ui/mod.rs:2155
+msgid "Description"
+msgstr "Beskrivning"
+
+#: src/ui/mod.rs:2181
+msgid "Select rows in the Found list and use \"Add Selected\" (or double-click a row) to bring them here."
+msgstr "Markera rader i listan Hittade och använd \"Lägg till markerade\" (eller dubbelklicka på en rad) för att föra hit dem."
+
+#: src/ui/mod.rs:2216
+msgid "Edit value"
+msgstr "Redigera värde"
+
+#: src/ui/mod.rs:2220
+msgid "Edit description"
+msgstr "Redigera beskrivning"
+
+#: src/ui/mod.rs:2225
+msgid "Unlock value"
+msgstr "Lås upp värde"
+
+#: src/ui/mod.rs:2225
+msgid "Lock value"
+msgstr "Lås värde"
+
+#: src/ui/mod.rs:2298
+#: src/ui/mod.rs:2431
+msgid "Clear list"
+msgstr "Rensa lista"
+
+#: src/ui/mod.rs:2382
+msgid "File"
+msgstr "Arkiv"
+
+#: src/ui/mod.rs:2410
+msgid "Reset search"
+msgstr "Återställ sökning"
+
+#: src/ui/mod.rs:2415
+msgid "List"
+msgstr "Lista"
+
+#: src/ui/mod.rs:2424
+msgid "Remove selected"
+msgstr "Ta bort markerade"
+
+#: src/ui/mod.rs:2436
+msgid "View"
+msgstr "Visa"
+
+#: src/ui/mod.rs:2438
+msgid "Zoom in"
+msgstr "Zooma in"
+
+#: src/ui/mod.rs:2444
+msgid "Zoom out"
+msgstr "Zooma ut"
+
+#: src/ui/mod.rs:2450
+msgid "Reset zoom"
+msgstr "Återställ zoom"
+
+#: src/ui/mod.rs:2457
+msgid "Theme"
+msgstr "Tema"
+
+#: src/ui/mod.rs:2460
+msgid "Light"
+msgstr "Ljust"
+
+#: src/ui/mod.rs:2461
+msgid "Dark"
+msgstr "Mörkt"
+
+#: src/ui/mod.rs:2462
+msgid "System"
+msgstr "System"
+
+#: src/ui/mod.rs:2471
+msgid "Language"
+msgstr "Språk"
+
+#: src/ui/mod.rs:2479
+msgid "Help"
+msgstr "Hjälp"
+
+#: src/ui/mod.rs:2480
+#: src/ui/mod.rs:2510
+msgid "About BSDConqueror"
+msgstr "Om BSDConqueror"
+
+#: src/ui/mod.rs:2501
+msgid "(unavailable)"
+msgstr "(otillgänglig)"
+
+#: src/ui/mod.rs:2505
+msgid "Memory scanner and editor for FreeBSD."
+msgstr "Minnesskanner och redigerare för FreeBSD."
+
+#: src/ui/mod.rs:2506
+msgid "Uses only native system tools: ptrace, procstat and ps."
+msgstr "Använder endast systemets egna verktyg: ptrace, procstat och ps."
+
+#: src/ui/mod.rs:2507
+msgid "Public domain (Unlicense): free to use, no warranty."
+msgstr "Public domain (Unlicense): fri att använda, utan garanti."
+
+#: src/ui/mod.rs:2508
+msgid "Preferences: {}"
+msgstr "Inställningar: {}"
+
+#: src/ui/mod.rs:2545
+msgid "OK"
+msgstr "OK"

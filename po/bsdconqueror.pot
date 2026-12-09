@@ -68,492 +68,492 @@ msgstr ""
 msgid "Equal to"
 msgstr ""
 
-#: src/ui/mod.rs:835
-#: src/ui/mod.rs:2141
+#: src/ui/mod.rs:919
+#: src/ui/mod.rs:2354
 msgid "Select a process, type a value and search (processes of other users require root)."
 msgstr ""
 
-#: src/ui/mod.rs:940
+#: src/ui/mod.rs:1037
 msgid "{} processes listed."
 msgstr ""
 
-#: src/ui/mod.rs:959
-#: src/ui/mod.rs:2139
+#: src/ui/mod.rs:1056
+#: src/ui/mod.rs:2352
 msgid "Process selected: {} (PID {})."
 msgstr ""
 
-#: src/ui/mod.rs:969
+#: src/ui/mod.rs:1067
 msgid "BSDConqueror - Error"
 msgstr ""
 
-#: src/ui/mod.rs:969
+#: src/ui/mod.rs:1068
 msgid "Select a process in the list first!"
 msgstr ""
 
-#: src/ui/mod.rs:980
+#: src/ui/mod.rs:1080
 msgid "Snapshot: PID {}, type {}… (the process is paused during the scan)"
 msgstr ""
 
-#: src/ui/mod.rs:991
-#: src/ui/mod.rs:1024
+#: src/ui/mod.rs:1093
+#: src/ui/mod.rs:1130
 msgid "Type a value to search for."
 msgstr ""
 
-#: src/ui/mod.rs:994
-#: src/ui/mod.rs:1030
+#: src/ui/mod.rs:1096
+#: src/ui/mod.rs:1136
 msgid "BSDConqueror - Invalid input"
 msgstr ""
 
-#: src/ui/mod.rs:995
-#: src/ui/mod.rs:1031
+#: src/ui/mod.rs:1097
+#: src/ui/mod.rs:1137
 msgid "Enter a valid value to search for!"
 msgstr ""
 
-#: src/ui/mod.rs:1004
+#: src/ui/mod.rs:1106
 msgid "Comparison '{}': PID {}, type {}… (the process is paused during the scan)"
 msgstr ""
 
-#: src/ui/mod.rs:1036
-#: src/ui/mod.rs:1151
-#: src/ui/mod.rs:1841
-#: src/ui/mod.rs:2183
+#: src/ui/mod.rs:1143
+#: src/ui/mod.rs:1275
+#: src/ui/mod.rs:2035
+#: src/ui/mod.rs:2399
 msgid "Search"
 msgstr ""
 
-#: src/ui/mod.rs:1036
-#: src/ui/mod.rs:1151
-#: src/ui/mod.rs:1841
+#: src/ui/mod.rs:1145
+#: src/ui/mod.rs:1277
+#: src/ui/mod.rs:2033
 msgid "Next Search"
 msgstr ""
 
-#: src/ui/mod.rs:1039
+#: src/ui/mod.rs:1149
 msgid "{}: PID {}, value {}… (Auto mode: may take a long time)"
 msgstr ""
 
-#: src/ui/mod.rs:1041
+#: src/ui/mod.rs:1154
 msgid "{}: PID {}, value {}… (the process is paused during the search)"
 msgstr ""
 
-#: src/ui/mod.rs:1062
+#: src/ui/mod.rs:1182
 msgid "Undoing the last search…"
 msgstr ""
 
-#: src/ui/mod.rs:1086
+#: src/ui/mod.rs:1206
 msgid "Undone: {} addresses restored."
 msgstr ""
 
-#: src/ui/mod.rs:1090
-#: src/ui/mod.rs:1180
+#: src/ui/mod.rs:1211
+#: src/ui/mod.rs:1308
 msgid "BSDConqueror - Execution error"
 msgstr ""
 
-#: src/ui/mod.rs:1090
-#: src/ui/mod.rs:1180
+#: src/ui/mod.rs:1212
+#: src/ui/mod.rs:1309
 msgid "Error: {}"
 msgstr ""
 
-#: src/ui/mod.rs:1118
+#: src/ui/mod.rs:1241
 msgid "None of the {} addresses has the value {}. Current values (sample): {}."
 msgstr ""
 
-#: src/ui/mod.rs:1122
+#: src/ui/mod.rs:1245
 msgid "No addresses matched '{}'. Current values (sample): {}."
 msgstr ""
 
-#: src/ui/mod.rs:1145
+#: src/ui/mod.rs:1268
 msgid "(limit reached: partial results)"
 msgstr ""
 
-#: src/ui/mod.rs:1153
+#: src/ui/mod.rs:1280
 msgid "{}: no address with the value {}."
 msgstr ""
 
-#: src/ui/mod.rs:1155
-#: src/ui/mod.rs:1170
+#: src/ui/mod.rs:1282
+#: src/ui/mod.rs:1297
 msgid "{}: {} addresses (showing {}).{}"
 msgstr ""
 
-#: src/ui/mod.rs:1161
-#: src/ui/mod.rs:2134
+#: src/ui/mod.rs:1288
+#: src/ui/mod.rs:2343
 msgid "Snapshot: {} addresses of type {}.{}"
 msgstr ""
 
-#: src/ui/mod.rs:1168
+#: src/ui/mod.rs:1295
 msgid "{}: no addresses."
 msgstr ""
 
-#: src/ui/mod.rs:1198
+#: src/ui/mod.rs:1328
 msgid "Select a process before editing values."
 msgstr ""
 
-#: src/ui/mod.rs:1202
+#: src/ui/mod.rs:1332
 msgid "Invalid value."
 msgstr ""
 
-#: src/ui/mod.rs:1229
+#: src/ui/mod.rs:1360
 msgid "Writing {} to {} address(es)…"
 msgstr ""
 
-#: src/ui/mod.rs:1262
+#: src/ui/mod.rs:1402
 msgid "BSDConqueror - Write error"
 msgstr ""
 
-#: src/ui/mod.rs:1263
+#: src/ui/mod.rs:1403
 msgid "{} of {} writes failed.\n\n{}"
 msgstr ""
 
-#: src/ui/mod.rs:1270
+#: src/ui/mod.rs:1413
 msgid "Value at {} changed to {}."
 msgstr ""
 
-#: src/ui/mod.rs:1272
+#: src/ui/mod.rs:1415
 msgid "Value {} written to {} address(es)."
 msgstr ""
 
-#: src/ui/mod.rs:1310
+#: src/ui/mod.rs:1458
 msgid "Error locking value: {}"
 msgstr ""
 
-#: src/ui/mod.rs:1315
+#: src/ui/mod.rs:1463
 msgid "Error accessing the process: {}"
 msgstr ""
 
-#: src/ui/mod.rs:1318
+#: src/ui/mod.rs:1466
 msgid "Error accessing the process: {} — updates and locks disabled."
 msgstr ""
 
-#: src/ui/mod.rs:1419
+#: src/ui/mod.rs:1575
 msgid "Lock on: {} = {}"
 msgstr ""
 
-#: src/ui/mod.rs:1423
+#: src/ui/mod.rs:1579
 msgid "Cannot lock the value '{}'."
 msgstr ""
 
-#: src/ui/mod.rs:1431
+#: src/ui/mod.rs:1587
 msgid "Lock off: {}"
 msgstr ""
 
-#: src/ui/mod.rs:1440
+#: src/ui/mod.rs:1596
 msgid "{} without a valid value"
 msgstr ""
 
-#: src/ui/mod.rs:1444
+#: src/ui/mod.rs:1600
 msgid "Lock on for {} address(es){}."
 msgstr ""
 
-#: src/ui/mod.rs:1446
+#: src/ui/mod.rs:1602
 msgid "Lock off for {} address(es)."
 msgstr ""
 
-#: src/ui/mod.rs:1456
+#: src/ui/mod.rs:1612
 msgid "All locks were turned off."
 msgstr ""
 
-#: src/ui/mod.rs:1474
+#: src/ui/mod.rs:1630
 msgid "Search reset."
 msgstr ""
 
-#: src/ui/mod.rs:1480
+#: src/ui/mod.rs:1636
 msgid "Lower list cleared."
 msgstr ""
 
-#: src/ui/mod.rs:1510
+#: src/ui/mod.rs:1674
 msgid "No description"
 msgstr ""
 
-#: src/ui/mod.rs:1516
+#: src/ui/mod.rs:1680
 msgid "{} address(es) added; {} were already in the list."
 msgstr ""
 
-#: src/ui/mod.rs:1518
+#: src/ui/mod.rs:1685
 msgid "{} address(es) added to the lower list."
 msgstr ""
 
-#: src/ui/mod.rs:1526
+#: src/ui/mod.rs:1693
 msgid "Select rows in the Found list first (Ctrl/Shift for several)."
 msgstr ""
 
-#: src/ui/mod.rs:1541
+#: src/ui/mod.rs:1708
 msgid "Select rows in the lower list to remove them."
 msgstr ""
 
-#: src/ui/mod.rs:1560
+#: src/ui/mod.rs:1727
 msgid "{} row(s) removed from the list."
 msgstr ""
 
-#: src/ui/mod.rs:1582
+#: src/ui/mod.rs:1754
 msgid "Select a row to edit its value."
 msgstr ""
 
-#: src/ui/mod.rs:1591
-#: src/ui/mod.rs:2132
+#: src/ui/mod.rs:1763
+#: src/ui/mod.rs:2341
 msgid "Found: {}"
 msgstr ""
 
-#: src/ui/mod.rs:1594
+#: src/ui/mod.rs:1766
 msgid "Add Selected"
 msgstr ""
 
-#: src/ui/mod.rs:1608
-#: src/ui/mod.rs:1955
+#: src/ui/mod.rs:1780
+#: src/ui/mod.rs:2156
 msgid "Address"
 msgstr ""
 
-#: src/ui/mod.rs:1608
-#: src/ui/mod.rs:1955
+#: src/ui/mod.rs:1780
+#: src/ui/mod.rs:2157
 msgid "Type"
 msgstr ""
 
-#: src/ui/mod.rs:1608
-#: src/ui/mod.rs:1955
+#: src/ui/mod.rs:1780
+#: src/ui/mod.rs:2158
 msgid "Value"
 msgstr ""
 
-#: src/ui/mod.rs:1631
+#: src/ui/mod.rs:1812
 msgid "Add to list"
 msgstr ""
 
-#: src/ui/mod.rs:1636
-#: src/ui/mod.rs:2021
+#: src/ui/mod.rs:1817
+#: src/ui/mod.rs:2231
 msgid "Copy address"
 msgstr ""
 
-#: src/ui/mod.rs:1640
-#: src/ui/mod.rs:2025
+#: src/ui/mod.rs:1821
+#: src/ui/mod.rs:2235
 msgid "Copy value"
 msgstr ""
 
-#: src/ui/mod.rs:1645
-#: src/ui/mod.rs:1918
-#: src/ui/mod.rs:2034
-#: src/ui/mod.rs:2085
-#: src/ui/mod.rs:2201
+#: src/ui/mod.rs:1827
+#: src/ui/mod.rs:2116
+#: src/ui/mod.rs:2244
+#: src/ui/mod.rs:2294
+#: src/ui/mod.rs:2417
 msgid "Select all"
 msgstr ""
 
-#: src/ui/mod.rs:1674
+#: src/ui/mod.rs:1858
 msgid "Process selection"
 msgstr ""
 
-#: src/ui/mod.rs:1679
+#: src/ui/mod.rs:1863
 msgid "Filter process name, PID or user…"
 msgstr ""
 
-#: src/ui/mod.rs:1687
+#: src/ui/mod.rs:1873
 msgid "Refresh"
 msgstr ""
 
-#: src/ui/mod.rs:1704
+#: src/ui/mod.rs:1891
 msgid "PID"
 msgstr ""
 
-#: src/ui/mod.rs:1704
+#: src/ui/mod.rs:1891
 msgid "User"
 msgstr ""
 
-#: src/ui/mod.rs:1704
+#: src/ui/mod.rs:1891
 msgid "Process"
 msgstr ""
 
-#: src/ui/mod.rs:1768
+#: src/ui/mod.rs:1956
 msgid "Select this process"
 msgstr ""
 
-#: src/ui/mod.rs:1773
+#: src/ui/mod.rs:1961
 msgid "Copy PID"
 msgstr ""
 
-#: src/ui/mod.rs:1777
+#: src/ui/mod.rs:1965
 msgid "Copy name"
 msgstr ""
 
-#: src/ui/mod.rs:1783
-#: src/ui/mod.rs:2171
+#: src/ui/mod.rs:1971
+#: src/ui/mod.rs:2384
 msgid "Refresh processes"
 msgstr ""
 
-#: src/ui/mod.rs:1814
+#: src/ui/mod.rs:2002
 msgid "Selected: {}  |  PID: {}  |  User: {}"
 msgstr ""
 
-#: src/ui/mod.rs:1817
+#: src/ui/mod.rs:2008
 msgid "No process selected"
 msgstr ""
 
-#: src/ui/mod.rs:1824
+#: src/ui/mod.rs:2015
 msgid "Value:"
 msgstr ""
 
-#: src/ui/mod.rs:1827
+#: src/ui/mod.rs:2018
 msgid "Value (only used with Equal to)"
 msgstr ""
 
-#: src/ui/mod.rs:1829
+#: src/ui/mod.rs:2020
 msgid "Value, e.g. 123456 or 1.5"
 msgstr ""
 
-#: src/ui/mod.rs:1847
+#: src/ui/mod.rs:2042
 msgid "Undo"
 msgstr ""
 
-#: src/ui/mod.rs:1850
-#: src/ui/mod.rs:2187
+#: src/ui/mod.rs:2045
+#: src/ui/mod.rs:2403
 msgid "Undo last search"
 msgstr ""
 
-#: src/ui/mod.rs:1856
+#: src/ui/mod.rs:2053
 msgid "Reset"
 msgstr ""
 
-#: src/ui/mod.rs:1865
+#: src/ui/mod.rs:2063
 msgid "Data type:"
 msgstr ""
 
-#: src/ui/mod.rs:1882
+#: src/ui/mod.rs:2080
 msgid "Unknown value type:"
 msgstr ""
 
-#: src/ui/mod.rs:1897
+#: src/ui/mod.rs:2095
 msgid "Comparison:"
 msgstr ""
 
-#: src/ui/mod.rs:1908
+#: src/ui/mod.rs:2106
 msgid "Native scan (ptrace): the target process is paused briefly while scanning. Lock: click the padlock to keep writing a value."
 msgstr ""
 
-#: src/ui/mod.rs:1922
+#: src/ui/mod.rs:2120
 msgid "Clear results"
 msgstr ""
 
-#: src/ui/mod.rs:1926
-#: src/ui/mod.rs:2030
+#: src/ui/mod.rs:2124
+#: src/ui/mod.rs:2240
 msgid "Remove"
 msgstr ""
 
-#: src/ui/mod.rs:1929
+#: src/ui/mod.rs:2127
 msgid "Remove the selected rows (Delete key)"
 msgstr ""
 
-#: src/ui/mod.rs:1934
-#: src/ui/mod.rs:2178
+#: src/ui/mod.rs:2132
+#: src/ui/mod.rs:2392
 msgid "Quit"
 msgstr ""
 
-#: src/ui/mod.rs:1955
+#: src/ui/mod.rs:2154
 msgid "Lock"
 msgstr ""
 
-#: src/ui/mod.rs:1955
+#: src/ui/mod.rs:2155
 msgid "Description"
 msgstr ""
 
-#: src/ui/mod.rs:1971
+#: src/ui/mod.rs:2181
 msgid "Select rows in the Found list and use \"Add Selected\" (or double-click a row) to bring them here."
 msgstr ""
 
-#: src/ui/mod.rs:2006
+#: src/ui/mod.rs:2216
 msgid "Edit value"
 msgstr ""
 
-#: src/ui/mod.rs:2010
+#: src/ui/mod.rs:2220
 msgid "Edit description"
 msgstr ""
 
-#: src/ui/mod.rs:2015
+#: src/ui/mod.rs:2225
 msgid "Unlock value"
 msgstr ""
 
-#: src/ui/mod.rs:2015
+#: src/ui/mod.rs:2225
 msgid "Lock value"
 msgstr ""
 
-#: src/ui/mod.rs:2089
-#: src/ui/mod.rs:2215
+#: src/ui/mod.rs:2298
+#: src/ui/mod.rs:2431
 msgid "Clear list"
 msgstr ""
 
-#: src/ui/mod.rs:2169
+#: src/ui/mod.rs:2382
 msgid "File"
 msgstr ""
 
-#: src/ui/mod.rs:2194
+#: src/ui/mod.rs:2410
 msgid "Reset search"
 msgstr ""
 
-#: src/ui/mod.rs:2199
+#: src/ui/mod.rs:2415
 msgid "List"
 msgstr ""
 
-#: src/ui/mod.rs:2208
+#: src/ui/mod.rs:2424
 msgid "Remove selected"
 msgstr ""
 
-#: src/ui/mod.rs:2220
+#: src/ui/mod.rs:2436
 msgid "View"
 msgstr ""
 
-#: src/ui/mod.rs:2221
+#: src/ui/mod.rs:2438
 msgid "Zoom in"
 msgstr ""
 
-#: src/ui/mod.rs:2224
+#: src/ui/mod.rs:2444
 msgid "Zoom out"
 msgstr ""
 
-#: src/ui/mod.rs:2227
+#: src/ui/mod.rs:2450
 msgid "Reset zoom"
 msgstr ""
 
-#: src/ui/mod.rs:2232
+#: src/ui/mod.rs:2457
 msgid "Theme"
 msgstr ""
 
-#: src/ui/mod.rs:2235
+#: src/ui/mod.rs:2460
 msgid "Light"
 msgstr ""
 
-#: src/ui/mod.rs:2236
+#: src/ui/mod.rs:2461
 msgid "Dark"
 msgstr ""
 
-#: src/ui/mod.rs:2237
+#: src/ui/mod.rs:2462
 msgid "System"
 msgstr ""
 
-#: src/ui/mod.rs:2246
+#: src/ui/mod.rs:2471
 msgid "Language"
 msgstr ""
 
-#: src/ui/mod.rs:2254
+#: src/ui/mod.rs:2479
 msgid "Help"
 msgstr ""
 
-#: src/ui/mod.rs:2255
-#: src/ui/mod.rs:2285
+#: src/ui/mod.rs:2480
+#: src/ui/mod.rs:2510
 msgid "About BSDConqueror"
 msgstr ""
 
-#: src/ui/mod.rs:2276
+#: src/ui/mod.rs:2501
 msgid "(unavailable)"
 msgstr ""
 
-#: src/ui/mod.rs:2280
+#: src/ui/mod.rs:2505
 msgid "Memory scanner and editor for FreeBSD."
 msgstr ""
 
-#: src/ui/mod.rs:2281
+#: src/ui/mod.rs:2506
 msgid "Uses only native system tools: ptrace, procstat and ps."
 msgstr ""
 
-#: src/ui/mod.rs:2282
+#: src/ui/mod.rs:2507
 msgid "Public domain (Unlicense): free to use, no warranty."
 msgstr ""
 
-#: src/ui/mod.rs:2283
+#: src/ui/mod.rs:2508
 msgid "Preferences: {}"
 msgstr ""
 
-#: src/ui/mod.rs:2320
+#: src/ui/mod.rs:2545
 msgid "OK"
 msgstr ""

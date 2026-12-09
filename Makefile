@@ -19,7 +19,7 @@ CARGO?=		cargo
 CARGO_FLAGS?=	--release
 BIN=		target/release/bsdconqueror
 
-.PHONY: all build release install uninstall clean distclean test check fmt
+.PHONY: all build release install install-strip uninstall clean distclean test check clippy fmt pot translations po-check
 
 all: build
 
@@ -38,6 +38,9 @@ install: $(BIN)
 	install -d $(DESTDIR)$(ICONDIR_SVG)
 	install -m 0644 src/icons/svg/app.svg $(DESTDIR)$(ICONDIR_SVG)/bsdconqueror.svg
 
+install-strip: install
+	strip -s $(DESTDIR)$(BINDIR)/bsdconqueror
+
 uninstall:
 	rm -f $(DESTDIR)$(BINDIR)/bsdconqueror
 	rm -f $(DESTDIR)$(APPLICATIONSDIR)/bsdconqueror.desktop
@@ -52,8 +55,27 @@ distclean: clean
 test:
 	$(CARGO) test
 
+pot:
+	python3 tools/extract_po.py
+
+translations: pot po-check
+
+po-check:
+	@for f in po/*.po; do \
+		if command -v msgfmt >/dev/null 2>&1; then \
+			echo "Validating $$f..."; \
+			msgfmt --check -o /dev/null "$$f"; \
+		else \
+			echo "msgfmt não encontrado, ignorando validação externa."; \
+			break; \
+		fi; \
+	done
+
 check:
 	$(CARGO) check
+
+clippy:
+	$(CARGO) clippy --all-targets -- -D warnings
 
 fmt:
 	$(CARGO) fmt

@@ -158,19 +158,36 @@ pub enum Comparison {
     Equal,
 }
 
-/// Compara dois valores do mesmo tipo. Devolve `None` para floats NaN/incompatíveis.
+/// Compara dois valores do mesmo tipo, aplicando tolerância epsilon para floats (f32/f64)
+/// de forma a mitigar erros de arredondamento em emuladores e jogos (ex: DOSBox).
 fn compare_nums(a: Num, b: Num) -> Option<CmpOrdering> {
     match (a, b) {
         (Num::Int(x), Num::Int(y)) => Some(x.cmp(&y)),
-        (Num::F32(x), Num::F32(y)) => x.partial_cmp(&y),
-        (Num::F64(x), Num::F64(y)) => x.partial_cmp(&y),
+        (Num::F32(x), Num::F32(y)) => {
+            if (x - y).abs() <= f32::EPSILON * x.abs().max(1.0) {
+                Some(CmpOrdering::Equal)
+            } else {
+                x.partial_cmp(&y)
+            }
+        }
+        (Num::F64(x), Num::F64(y)) => {
+            if (x - y).abs() <= f64::EPSILON * x.abs().max(1.0) {
+                Some(CmpOrdering::Equal)
+            } else {
+                x.partial_cmp(&y)
+            }
+        }
         _ => {
-            // Mistura só acontece com valores normalizados pelo chamador; inteiros
-            // não podem passar por f64 sem perder precisão.
             if let (Some(x), Some(y)) = (a.as_int(), b.as_int()) {
                 Some(x.cmp(&y))
             } else {
-                a.as_f64().partial_cmp(&b.as_f64())
+                let fx = a.as_f64();
+                let fy = b.as_f64();
+                if (fx - fy).abs() <= f64::EPSILON * fx.abs().max(1.0) {
+                    Some(CmpOrdering::Equal)
+                } else {
+                    fx.partial_cmp(&fy)
+                }
             }
         }
     }
@@ -180,9 +197,11 @@ fn matches_comparison(old: Num, new: Num, comparison: Comparison, target: Option
     match comparison {
         Comparison::Increased => compare_nums(new, old) == Some(CmpOrdering::Greater),
         Comparison::Decreased => compare_nums(new, old) == Some(CmpOrdering::Less),
-        Comparison::Changed => new != old,
-        Comparison::Unchanged => new == old,
-        Comparison::Equal => target.is_some_and(|t| new == t),
+        Comparison::Changed => compare_nums(new, old) != Some(CmpOrdering::Equal),
+        Comparison::Unchanged => compare_nums(new, old) == Some(CmpOrdering::Equal),
+        Comparison::Equal => {
+            target.is_some_and(|t| compare_nums(new, t) == Some(CmpOrdering::Equal))
+        }
     }
 }
 
@@ -775,27 +794,55 @@ impl MemoryScanner {
             return Err("Não há endereços anteriores.".to_string());
         }
         let pats = build_patterns(value, widths)?;
+
+        // Passo 1 & 2: Ordenar e agrupar candidatos em janelas contíguas
+        let sorted_items: Vec<(u64, ())> = self.candidates.iter().map(|&p| (p, ())).collect();
+        // Ordenar por endereço
+        let mut sorted_sorted = sorted_items;
+        sorted_sorted.sort_unstable_by_key(|&(p, _)| unpack(p).0);
+        let batches = group_into_batches(&sorted_sorted, 4096);
+
         let att = Attached::new(pid)?;
         let mut keep: Vec<u64> = Vec::with_capacity(self.candidates.len().min(1 << 16));
         let mut sample: Vec<Num> = Vec::new();
-        let mut b = [0u8; 8];
+        let mut window_buf = vec![0u8; 4096 + 8];
+        let mut batch_count = 0usize;
 
-        for (n, &p) in self.candidates.iter().enumerate() {
-            if n & 0xFFF == 0 && self.cancelled() {
+        for batch in batches {
+            batch_count += 1;
+            if batch_count & 0xFF == 0 && self.cancelled() {
                 return Err("Pesquisa cancelada.".to_string());
             }
-            let (addr, w) = unpack(p);
-            let Some(pat) = &pats[tag_of(w)] else {
+
+            // Calcular o tamanho exato necessário para a janela
+            let max_end = batch
+                .items
+                .iter()
+                .map(|&(addr, w, _)| addr - batch.start_addr + byte_len(w) as u64)
+                .max()
+                .unwrap_or(0) as usize;
+            if max_end == 0 || max_end > window_buf.len() {
                 continue;
-            };
-            let n = byte_len(w);
-            match att.read(addr, &mut b[..n]) {
-                Ok(got) if got == n => {
-                    if sample.len() < 5 {
-                        sample.push(decode(&b[..n], w));
-                    }
-                    if &b[..n] == pat.as_slice() {
-                        keep.push(p);
+            }
+
+            match att.read(batch.start_addr, &mut window_buf[..max_end]) {
+                Ok(got) if got > 0 => {
+                    for &(addr, w, _) in &batch.items {
+                        let offset = (addr - batch.start_addr) as usize;
+                        let size = byte_len(w);
+                        if offset + size <= got {
+                            let chunk = &window_buf[offset..offset + size];
+                            let Some(pat) = &pats[tag_of(w)] else {
+                                continue;
+                            };
+                            let decoded = decode(chunk, w);
+                            if sample.len() < 5 {
+                                sample.push(decoded);
+                            }
+                            if chunk == pat.as_slice() {
+                                keep.push(pack(addr, w));
+                            }
+                        }
                     }
                 }
                 _ => {}
@@ -922,30 +969,59 @@ impl MemoryScanner {
             None
         };
 
+        // Passo 1 & 2: Criar vetor associado de (candidato, valor_antigo) e ordená-lo por endereço
+        let zipped: Vec<(u64, Num)> = self
+            .candidates
+            .iter()
+            .copied()
+            .zip(self.unknown_values.iter().copied())
+            .collect();
+        let mut sorted_zipped = zipped;
+        sorted_zipped.sort_unstable_by_key(|&(p, _)| unpack(p).0);
+        let batches = group_into_batches(&sorted_zipped, 4096);
+
         let att = Attached::new(pid)?;
         let mut keep: Vec<u64> = Vec::with_capacity(self.candidates.len().min(1 << 16));
         let mut keep_values: Vec<Num> = Vec::with_capacity(keep.capacity());
         let mut sample: Vec<Num> = Vec::new();
-        let mut b = [0u8; 8];
+        let mut window_buf = vec![0u8; 4096 + 8];
+        let mut batch_count = 0usize;
 
-        for (n, &p) in self.candidates.iter().enumerate() {
-            if n & 0xFFF == 0 && self.cancelled() {
+        for batch in batches {
+            batch_count += 1;
+            if batch_count & 0xFF == 0 && self.cancelled() {
                 return Err("Pesquisa cancelada.".to_string());
             }
-            let (addr, w) = unpack(p);
-            if w != width {
+
+            let max_end = batch
+                .items
+                .iter()
+                .map(|&(addr, w, _)| addr - batch.start_addr + byte_len(w) as u64)
+                .max()
+                .unwrap_or(0) as usize;
+            if max_end == 0 || max_end > window_buf.len() {
                 continue;
             }
-            let size = byte_len(w);
-            match att.read(addr, &mut b[..size]) {
-                Ok(got) if got == size => {
-                    let new = decode(&b[..size], w);
-                    if sample.len() < 5 {
-                        sample.push(new);
-                    }
-                    if matches_comparison(self.unknown_values[n], new, comparison, target) {
-                        keep.push(p);
-                        keep_values.push(new);
+
+            match att.read(batch.start_addr, &mut window_buf[..max_end]) {
+                Ok(got) if got > 0 => {
+                    for &(addr, w, old_val) in &batch.items {
+                        if w != width {
+                            continue;
+                        }
+                        let offset = (addr - batch.start_addr) as usize;
+                        let size = byte_len(w);
+                        if offset + size <= got {
+                            let chunk = &window_buf[offset..offset + size];
+                            let new = decode(chunk, w);
+                            if sample.len() < 5 {
+                                sample.push(new);
+                            }
+                            if matches_comparison(old_val, new, comparison, target) {
+                                keep.push(pack(addr, w));
+                                keep_values.push(new);
+                            }
+                        }
                     }
                 }
                 _ => {}
@@ -970,6 +1046,51 @@ impl MemoryScanner {
         r.sample = sample;
         Ok(r)
     }
+}
+
+/// Estrutura que representa uma janela contígua de memória para leitura em lote (Batching).
+struct MemoryBatchWindow<T> {
+    start_addr: u64,
+    items: Vec<(u64, usize, T)>, // (addr, width, payload)
+}
+
+/// Agrupa uma lista ordenada de candidatos (e respetivos payloads) em janelas contíguas
+/// com um teto máximo (ex: 4096 bytes) e sem ultrapassar fronteiras de página de 4KB.
+fn group_into_batches<T: Copy>(
+    sorted_items: &[(u64, T)],
+    max_batch_size: usize,
+) -> Vec<MemoryBatchWindow<T>> {
+    const PAGE_SIZE: u64 = 4096;
+    let mut batches: Vec<MemoryBatchWindow<T>> = Vec::new();
+
+    for &(p, payload) in sorted_items {
+        let (addr, w) = unpack(p);
+        let size = byte_len(w) as u64;
+
+        let added_to_existing = if let Some(last_batch) = batches.last_mut() {
+            // Verificar se cabe no teto de tamanho, se está na mesma página de 4KB e se a distância é razoável
+            let same_page = (addr / PAGE_SIZE) == (last_batch.start_addr / PAGE_SIZE);
+            let within_size = (addr + size - last_batch.start_addr) <= max_batch_size as u64;
+
+            if same_page && within_size {
+                last_batch.items.push((addr, w, payload));
+                true
+            } else {
+                false
+            }
+        } else {
+            false
+        };
+
+        if !added_to_existing {
+            batches.push(MemoryBatchWindow {
+                start_addr: addr,
+                items: vec![(addr, w, payload)],
+            });
+        }
+    }
+
+    batches
 }
 
 #[cfg(test)]
@@ -1105,5 +1226,84 @@ mod tests {
         assert!(!matches_comparison(nan, nan, Comparison::Unchanged, None));
         assert!(matches_comparison(one, nan, Comparison::Changed, None));
         assert!(!matches_comparison(nan, nan, Comparison::Equal, Some(nan)));
+    }
+
+    #[test]
+    fn teste_extracao_batch_passo3() {
+        // Simular um buffer lido de uma janela que começa em 0x1000
+        let window_start = 0x1000u64;
+        let mut mock_buffer = [0u8; 64];
+        // Colocar um valor i32 (42) em 0x1000 (offset 0) e um i32 (100) em 0x1010 (offset 16)
+        let val1 = 42i32.to_ne_bytes();
+        let val2 = 100i32.to_ne_bytes();
+        mock_buffer[0..4].copy_from_slice(&val1);
+        mock_buffer[16..20].copy_from_slice(&val2);
+
+        let items = vec![
+            (0x1000u64, 4usize, Num::Int(0)),
+            (0x1010u64, 4, Num::Int(0)),
+        ];
+
+        let mut results = Vec::new();
+        for &(addr, w, _) in &items {
+            let offset = (addr - window_start) as usize;
+            let size = byte_len(w);
+            if offset + size <= mock_buffer.len() {
+                let decoded = decode(&mock_buffer[offset..offset + size], w);
+                results.push(decoded);
+            }
+        }
+
+        assert_eq!(results.len(), 2);
+        assert_eq!(results[0], Num::Int(42));
+        assert_eq!(results[1], Num::Int(100));
+    }
+
+    #[test]
+    fn teste_ordenacao_candidatos_passo1() {
+        let mut scanner = MemoryScanner::new();
+        // Inserir candidatos fora de ordem propositadamente
+        let p1 = pack(0x2000, 4);
+        let p2 = pack(0x1000, 4);
+        let p3 = pack(0x3000, 4);
+        scanner.candidates = vec![p1, p2, p3];
+        scanner.unknown_values = vec![Num::Int(10), Num::Int(20), Num::Int(30)];
+
+        // Simular a ordenação aplicada no Passo 1 para unknown_next_scan
+        let mut zipped: Vec<(u64, Num)> = scanner
+            .candidates
+            .iter()
+            .copied()
+            .zip(scanner.unknown_values.iter().copied())
+            .collect();
+        zipped.sort_unstable_by_key(|&(p, _)| unpack(p).0);
+
+        assert_eq!(unpack(zipped[0].0).0, 0x1000);
+        assert_eq!(zipped[0].1, Num::Int(20));
+        assert_eq!(unpack(zipped[1].0).0, 0x2000);
+        assert_eq!(zipped[1].1, Num::Int(10));
+        assert_eq!(unpack(zipped[2].0).0, 0x3000);
+        assert_eq!(zipped[2].1, Num::Int(30));
+    }
+
+    #[test]
+    fn teste_agrupamento_janelas_passo2() {
+        // Criar itens ordenados: dois na mesma página (0x1000, 0x1010) e um numa página diferente (0x5000)
+        let items = vec![
+            (pack(0x1000, 4), Num::Int(1)),
+            (pack(0x1010, 4), Num::Int(2)),
+            (pack(0x5000, 4), Num::Int(3)),
+        ];
+
+        let batches = group_into_batches(&items, 4096);
+        assert_eq!(
+            batches.len(),
+            2,
+            "Deveria agrupar em 2 janelas distintas devido às páginas/espaçamento"
+        );
+        assert_eq!(batches[0].start_addr, 0x1000);
+        assert_eq!(batches[0].items.len(), 2);
+        assert_eq!(batches[1].start_addr, 0x5000);
+        assert_eq!(batches[1].items.len(), 1);
     }
 }

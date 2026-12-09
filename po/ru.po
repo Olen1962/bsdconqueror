@@ -1,0 +1,560 @@
+# Ficheiro de tradução para ru do BSDConqueror.
+msgid ""
+msgstr ""
+"Project-Id-Version: BSDConqueror\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+
+#: src/ui/mod.rs:30
+msgid "2 and 4 Bytes"
+msgstr "2 и 4 байта"
+
+#: src/ui/mod.rs:31
+#: src/ui/mod.rs:142
+msgid "1 Byte"
+msgstr "1 байт"
+
+#: src/ui/mod.rs:32
+#: src/ui/mod.rs:143
+msgid "2 Bytes"
+msgstr "2 байта"
+
+#: src/ui/mod.rs:33
+#: src/ui/mod.rs:144
+msgid "4 Bytes"
+msgstr "4 байта"
+
+#: src/ui/mod.rs:34
+#: src/ui/mod.rs:145
+msgid "8 Bytes"
+msgstr "8 байт"
+
+#: src/ui/mod.rs:35
+#: src/ui/mod.rs:140
+msgid "Float 4 bytes"
+msgstr "Float 4 байта"
+
+#: src/ui/mod.rs:36
+#: src/ui/mod.rs:141
+msgid "Double 8 bytes"
+msgstr "Double 8 байт"
+
+#: src/ui/mod.rs:37
+msgid "Auto (1, 2, 4, Float and Double)"
+msgstr "Авто (1, 2, 4, Float и Double)"
+
+#: src/ui/mod.rs:38
+msgid "Unknown value"
+msgstr "Неизвестное значение"
+
+#: src/ui/mod.rs:48
+msgid "Increased"
+msgstr "Увеличилось"
+
+#: src/ui/mod.rs:49
+msgid "Decreased"
+msgstr "Уменьшилось"
+
+#: src/ui/mod.rs:50
+msgid "Changed"
+msgstr "Изменилось"
+
+#: src/ui/mod.rs:51
+msgid "Unchanged"
+msgstr "Не изменилось"
+
+#: src/ui/mod.rs:52
+msgid "Equal to"
+msgstr "Равно"
+
+#: src/ui/mod.rs:919
+#: src/ui/mod.rs:2354
+msgid "Select a process, type a value and search (processes of other users require root)."
+msgstr "Выберите процесс, введите значение и выполните поиск (процессы других пользователей требуют root)."
+
+#: src/ui/mod.rs:1037
+msgid "{} processes listed."
+msgstr "Список процессов: {}."
+
+#: src/ui/mod.rs:1056
+#: src/ui/mod.rs:2352
+msgid "Process selected: {} (PID {})."
+msgstr "Выбран процесс: {} (PID {})."
+
+#: src/ui/mod.rs:1067
+msgid "BSDConqueror - Error"
+msgstr "BSDConqueror - Ошибка"
+
+#: src/ui/mod.rs:1068
+msgid "Select a process in the list first!"
+msgstr "Сначала выберите процесс в списке!"
+
+#: src/ui/mod.rs:1080
+msgid "Snapshot: PID {}, type {}… (the process is paused during the scan)"
+msgstr "Снимок: PID {}, тип {}… (процесс приостановлен во время сканирования)"
+
+#: src/ui/mod.rs:1093
+#: src/ui/mod.rs:1130
+msgid "Type a value to search for."
+msgstr "Введите значение для поиска."
+
+#: src/ui/mod.rs:1096
+#: src/ui/mod.rs:1136
+msgid "BSDConqueror - Invalid input"
+msgstr "BSDConqueror - Неверный ввод"
+
+#: src/ui/mod.rs:1097
+#: src/ui/mod.rs:1137
+msgid "Enter a valid value to search for!"
+msgstr "Введите корректное значение для поиска!"
+
+#: src/ui/mod.rs:1106
+msgid "Comparison '{}': PID {}, type {}… (the process is paused during the scan)"
+msgstr "Сравнение '{}': PID {}, тип {}… (процесс приостановлен во время сканирования)"
+
+#: src/ui/mod.rs:1143
+#: src/ui/mod.rs:1275
+#: src/ui/mod.rs:2035
+#: src/ui/mod.rs:2399
+msgid "Search"
+msgstr "Поиск"
+
+#: src/ui/mod.rs:1145
+#: src/ui/mod.rs:1277
+#: src/ui/mod.rs:2033
+msgid "Next Search"
+msgstr "Следующий поиск"
+
+#: src/ui/mod.rs:1149
+msgid "{}: PID {}, value {}… (Auto mode: may take a long time)"
+msgstr "{}: PID {}, значение {}… (режим Авто: может занять много времени)"
+
+#: src/ui/mod.rs:1154
+msgid "{}: PID {}, value {}… (the process is paused during the search)"
+msgstr "{}: PID {}, значение {}… (процесс приостановлен во время поиска)"
+
+#: src/ui/mod.rs:1182
+msgid "Undoing the last search…"
+msgstr "Отмена последнего поиска…"
+
+#: src/ui/mod.rs:1206
+msgid "Undone: {} addresses restored."
+msgstr "Отменено: восстановлено {} адресов."
+
+#: src/ui/mod.rs:1211
+#: src/ui/mod.rs:1308
+msgid "BSDConqueror - Execution error"
+msgstr "BSDConqueror - Ошибка выполнения"
+
+#: src/ui/mod.rs:1212
+#: src/ui/mod.rs:1309
+msgid "Error: {}"
+msgstr "Ошибка: {}"
+
+#: src/ui/mod.rs:1241
+msgid "None of the {} addresses has the value {}. Current values (sample): {}."
+msgstr "Ни один из {} адресов не содержит значение {}. Текущие значения (образец): {}."
+
+#: src/ui/mod.rs:1245
+msgid "No addresses matched '{}'. Current values (sample): {}."
+msgstr "Ни один адрес не соответствует '{}'. Текущие значения (образец): {}."
+
+#: src/ui/mod.rs:1268
+msgid "(limit reached: partial results)"
+msgstr "(достигнут лимит: частичные результаты)"
+
+#: src/ui/mod.rs:1280
+msgid "{}: no address with the value {}."
+msgstr "{}: нет адресов со значением {}."
+
+#: src/ui/mod.rs:1282
+#: src/ui/mod.rs:1297
+msgid "{}: {} addresses (showing {}).{}"
+msgstr "{}: {} адресов (показано {}).{}"
+
+#: src/ui/mod.rs:1288
+#: src/ui/mod.rs:2343
+msgid "Snapshot: {} addresses of type {}.{}"
+msgstr "Снимок: {} адресов типа {}.{}"
+
+#: src/ui/mod.rs:1295
+msgid "{}: no addresses."
+msgstr "{}: адресов нет."
+
+#: src/ui/mod.rs:1328
+msgid "Select a process before editing values."
+msgstr "Выберите процесс перед изменением значений."
+
+#: src/ui/mod.rs:1332
+msgid "Invalid value."
+msgstr "Недопустимое значение."
+
+#: src/ui/mod.rs:1360
+msgid "Writing {} to {} address(es)…"
+msgstr "Запись {} в {} адрес(ов)…"
+
+#: src/ui/mod.rs:1402
+msgid "BSDConqueror - Write error"
+msgstr "BSDConqueror - Ошибка записи"
+
+#: src/ui/mod.rs:1403
+msgid "{} of {} writes failed.\n\n{}"
+msgstr "{} из {} операций записи не удались.\n\n{}"
+
+#: src/ui/mod.rs:1413
+msgid "Value at {} changed to {}."
+msgstr "Значение по адресу {} изменено на {}."
+
+#: src/ui/mod.rs:1415
+msgid "Value {} written to {} address(es)."
+msgstr "Значение {} записано в {} адрес(ов)."
+
+#: src/ui/mod.rs:1458
+msgid "Error locking value: {}"
+msgstr "Ошибка блокировки значения: {}"
+
+#: src/ui/mod.rs:1463
+msgid "Error accessing the process: {}"
+msgstr "Ошибка доступа к процессу: {}"
+
+#: src/ui/mod.rs:1466
+msgid "Error accessing the process: {} — updates and locks disabled."
+msgstr "Ошибка доступа к процессу: {} — обновления и блокировки отключены."
+
+#: src/ui/mod.rs:1575
+msgid "Lock on: {} = {}"
+msgstr "Блокировка вкл.: {} = {}"
+
+#: src/ui/mod.rs:1579
+msgid "Cannot lock the value '{}'."
+msgstr "Невозможно заблокировать значение '{}'."
+
+#: src/ui/mod.rs:1587
+msgid "Lock off: {}"
+msgstr "Блокировка выкл.: {}"
+
+#: src/ui/mod.rs:1596
+msgid "{} without a valid value"
+msgstr "{} без допустимого значения"
+
+#: src/ui/mod.rs:1600
+msgid "Lock on for {} address(es){}."
+msgstr "Блокировка включена для {} адрес(ов){}."
+
+#: src/ui/mod.rs:1602
+msgid "Lock off for {} address(es)."
+msgstr "Блокировка отключена для {} адрес(ов)."
+
+#: src/ui/mod.rs:1612
+msgid "All locks were turned off."
+msgstr "Все блокировки отключены."
+
+#: src/ui/mod.rs:1630
+msgid "Search reset."
+msgstr "Поиск сброшен."
+
+#: src/ui/mod.rs:1636
+msgid "Lower list cleared."
+msgstr "Нижний список очищен."
+
+#: src/ui/mod.rs:1674
+msgid "No description"
+msgstr "Без описания"
+
+#: src/ui/mod.rs:1680
+msgid "{} address(es) added; {} were already in the list."
+msgstr "{} адрес(ов) добавлено; {} уже были в списке."
+
+#: src/ui/mod.rs:1685
+msgid "{} address(es) added to the lower list."
+msgstr "{} адрес(ов) добавлено в нижний список."
+
+#: src/ui/mod.rs:1693
+msgid "Select rows in the Found list first (Ctrl/Shift for several)."
+msgstr "Сначала выберите строки в списке Найденные (Ctrl/Shift для нескольких)."
+
+#: src/ui/mod.rs:1708
+msgid "Select rows in the lower list to remove them."
+msgstr "Выберите строки в нижнем списке для удаления."
+
+#: src/ui/mod.rs:1727
+msgid "{} row(s) removed from the list."
+msgstr "{} строк(а) удалено из списка."
+
+#: src/ui/mod.rs:1754
+msgid "Select a row to edit its value."
+msgstr "Выберите строку для изменения значения."
+
+#: src/ui/mod.rs:1763
+#: src/ui/mod.rs:2341
+msgid "Found: {}"
+msgstr "Найдено: {}"
+
+#: src/ui/mod.rs:1766
+msgid "Add Selected"
+msgstr "Добавить выбранные"
+
+#: src/ui/mod.rs:1780
+#: src/ui/mod.rs:2156
+msgid "Address"
+msgstr "Адрес"
+
+#: src/ui/mod.rs:1780
+#: src/ui/mod.rs:2157
+msgid "Type"
+msgstr "Тип"
+
+#: src/ui/mod.rs:1780
+#: src/ui/mod.rs:2158
+msgid "Value"
+msgstr "Значение"
+
+#: src/ui/mod.rs:1812
+msgid "Add to list"
+msgstr "Добавить в список"
+
+#: src/ui/mod.rs:1817
+#: src/ui/mod.rs:2231
+msgid "Copy address"
+msgstr "Копировать адрес"
+
+#: src/ui/mod.rs:1821
+#: src/ui/mod.rs:2235
+msgid "Copy value"
+msgstr "Копировать значение"
+
+#: src/ui/mod.rs:1827
+#: src/ui/mod.rs:2116
+#: src/ui/mod.rs:2244
+#: src/ui/mod.rs:2294
+#: src/ui/mod.rs:2417
+msgid "Select all"
+msgstr "Выбрать всё"
+
+#: src/ui/mod.rs:1858
+msgid "Process selection"
+msgstr "Выбор процесса"
+
+#: src/ui/mod.rs:1863
+msgid "Filter process name, PID or user…"
+msgstr "Фильтр по имени, PID или пользователю…"
+
+#: src/ui/mod.rs:1873
+msgid "Refresh"
+msgstr "Обновить"
+
+#: src/ui/mod.rs:1891
+msgid "PID"
+msgstr "PID"
+
+#: src/ui/mod.rs:1891
+msgid "User"
+msgstr "Пользователь"
+
+#: src/ui/mod.rs:1891
+msgid "Process"
+msgstr "Процесс"
+
+#: src/ui/mod.rs:1956
+msgid "Select this process"
+msgstr "Выбрать этот процесс"
+
+#: src/ui/mod.rs:1961
+msgid "Copy PID"
+msgstr "Копировать PID"
+
+#: src/ui/mod.rs:1965
+msgid "Copy name"
+msgstr "Копировать имя"
+
+#: src/ui/mod.rs:1971
+#: src/ui/mod.rs:2384
+msgid "Refresh processes"
+msgstr "Обновить процессы"
+
+#: src/ui/mod.rs:2002
+msgid "Selected: {}  |  PID: {}  |  User: {}"
+msgstr "Выбран: {}  |  PID: {}  |  Пользователь: {}"
+
+#: src/ui/mod.rs:2008
+msgid "No process selected"
+msgstr "Процесс не выбран"
+
+#: src/ui/mod.rs:2015
+msgid "Value:"
+msgstr "Значение:"
+
+#: src/ui/mod.rs:2018
+msgid "Value (only used with Equal to)"
+msgstr "Значение (используется только с «Равно»)"
+
+#: src/ui/mod.rs:2020
+msgid "Value, e.g. 123456 or 1.5"
+msgstr "Значение, напр. 123456 или 1.5"
+
+#: src/ui/mod.rs:2042
+msgid "Undo"
+msgstr "Отменить"
+
+#: src/ui/mod.rs:2045
+#: src/ui/mod.rs:2403
+msgid "Undo last search"
+msgstr "Отменить последний поиск"
+
+#: src/ui/mod.rs:2053
+msgid "Reset"
+msgstr "Сбросить"
+
+#: src/ui/mod.rs:2063
+msgid "Data type:"
+msgstr "Тип данных:"
+
+#: src/ui/mod.rs:2080
+msgid "Unknown value type:"
+msgstr "Тип неизвестного значения:"
+
+#: src/ui/mod.rs:2095
+msgid "Comparison:"
+msgstr "Сравнение:"
+
+#: src/ui/mod.rs:2106
+msgid "Native scan (ptrace): the target process is paused briefly while scanning. Lock: click the padlock to keep writing a value."
+msgstr "Нативный поиск (ptrace): целевой процесс ненадолго приостанавливается. Блокировка: нажмите на замок, чтобы удерживать значение."
+
+#: src/ui/mod.rs:2120
+msgid "Clear results"
+msgstr "Очистить результаты"
+
+#: src/ui/mod.rs:2124
+#: src/ui/mod.rs:2240
+msgid "Remove"
+msgstr "Удалить"
+
+#: src/ui/mod.rs:2127
+msgid "Remove the selected rows (Delete key)"
+msgstr "Удалить выбранные строки (клавиша Delete)"
+
+#: src/ui/mod.rs:2132
+#: src/ui/mod.rs:2392
+msgid "Quit"
+msgstr "Выход"
+
+#: src/ui/mod.rs:2154
+msgid "Lock"
+msgstr "Блокировка"
+
+#: src/ui/mod.rs:2155
+msgid "Description"
+msgstr "Описание"
+
+#: src/ui/mod.rs:2181
+msgid "Select rows in the Found list and use \"Add Selected\" (or double-click a row) to bring them here."
+msgstr "Выберите строки в списке Найденные и нажмите \"Добавить выбранные\" (или дважды щёлкните по строке), чтобы перенести их сюда."
+
+#: src/ui/mod.rs:2216
+msgid "Edit value"
+msgstr "Изменить значение"
+
+#: src/ui/mod.rs:2220
+msgid "Edit description"
+msgstr "Изменить описание"
+
+#: src/ui/mod.rs:2225
+msgid "Unlock value"
+msgstr "Разблокировать значение"
+
+#: src/ui/mod.rs:2225
+msgid "Lock value"
+msgstr "Заблокировать значение"
+
+#: src/ui/mod.rs:2298
+#: src/ui/mod.rs:2431
+msgid "Clear list"
+msgstr "Очистить список"
+
+#: src/ui/mod.rs:2382
+msgid "File"
+msgstr "Файл"
+
+#: src/ui/mod.rs:2410
+msgid "Reset search"
+msgstr "Сбросить поиск"
+
+#: src/ui/mod.rs:2415
+msgid "List"
+msgstr "Список"
+
+#: src/ui/mod.rs:2424
+msgid "Remove selected"
+msgstr "Удалить выбранные"
+
+#: src/ui/mod.rs:2436
+msgid "View"
+msgstr "Вид"
+
+#: src/ui/mod.rs:2438
+msgid "Zoom in"
+msgstr "Увеличить"
+
+#: src/ui/mod.rs:2444
+msgid "Zoom out"
+msgstr "Уменьшить"
+
+#: src/ui/mod.rs:2450
+msgid "Reset zoom"
+msgstr "Сбросить масштаб"
+
+#: src/ui/mod.rs:2457
+msgid "Theme"
+msgstr "Тема"
+
+#: src/ui/mod.rs:2460
+msgid "Light"
+msgstr "Светлая"
+
+#: src/ui/mod.rs:2461
+msgid "Dark"
+msgstr "Тёмная"
+
+#: src/ui/mod.rs:2462
+msgid "System"
+msgstr "Системная"
+
+#: src/ui/mod.rs:2471
+msgid "Language"
+msgstr "Язык"
+
+#: src/ui/mod.rs:2479
+msgid "Help"
+msgstr "Справка"
+
+#: src/ui/mod.rs:2480
+#: src/ui/mod.rs:2510
+msgid "About BSDConqueror"
+msgstr "О программе BSDConqueror"
+
+#: src/ui/mod.rs:2501
+msgid "(unavailable)"
+msgstr "(недоступно)"
+
+#: src/ui/mod.rs:2505
+msgid "Memory scanner and editor for FreeBSD."
+msgstr "Сканер и редактор памяти для FreeBSD."
+
+#: src/ui/mod.rs:2506
+msgid "Uses only native system tools: ptrace, procstat and ps."
+msgstr "Использует только системные средства: ptrace, procstat и ps."
+
+#: src/ui/mod.rs:2507
+msgid "Public domain (Unlicense): free to use, no warranty."
+msgstr "Общественное достояние (Unlicense): свободное использование, без гарантий."
+
+#: src/ui/mod.rs:2508
+msgid "Preferences: {}"
+msgstr "Настройки: {}"
+
+#: src/ui/mod.rs:2545
+msgid "OK"
+msgstr "ОК"

@@ -1,2 +1,6 @@
 /target
 *.log
+__pycache__/
+*.py[cod]
+prompt_analise.txt
+tools/fill_po.py
